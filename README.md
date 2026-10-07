@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✒️ OmniQuill
+# OmniQuill
 
 **A sleek, cross-platform Markdown → PDF desktop editor**
 
