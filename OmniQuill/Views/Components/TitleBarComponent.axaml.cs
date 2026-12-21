@@ -47,7 +47,8 @@ namespace OmniQuill.Views.Components
             var isMaximized = state == WindowState.Maximized;
             MaximizeIcon.IsVisible = !isMaximized;
             RestoreIcon.IsVisible = isMaximized;
-            ToolTip.SetTip(MaximizeRestoreButton, isMaximized ? "Restore" : "Maximize");
+            ToolTip.SetTip(MaximizeRestoreButton, Services.LocalizationService.Instance.GetString(
+                isMaximized ? "tip_restore" : "tip_maximize"));
         }
 
         /// <summary>Starts window dragging on pointer press, or toggles maximize on double-click.</summary>
@@ -69,13 +70,13 @@ namespace OmniQuill.Views.Components
             _window.BeginMoveDrag(e);
         }
 
-        /// <summary>Checks if the pointer event originated from a button control.</summary>
+        /// <summary>Checks if the pointer event originated from an interactive control (button, menu...).</summary>
         private static bool IsOverButton(PointerPressedEventArgs e)
         {
             var source = e.Source as Visual;
             while (source != null)
             {
-                if (source is Button)
+                if (source is Button or MenuItem or Menu or TextBox or ComboBox)
                     return true;
                 source = source.GetVisualParent();
             }

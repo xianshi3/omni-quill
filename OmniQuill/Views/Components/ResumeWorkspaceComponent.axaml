@@ -1,0 +1,1230 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:OmniQuill.ViewModels"
+             xmlns:controls="clr-namespace:OmniQuill.Views.Controls"
+             x:Class="OmniQuill.Views.Components.ResumeWorkspaceComponent"
+             x:DataType="vm:ResumeViewModel">
+
+        <UserControl.Styles>
+        <!-- ===== Panels & cards ===== -->
+        <Style Selector="Border.resume-panel">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+        </Style>
+
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+
+        <Style Selector="Border.subcard">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+        </Style>
+
+        <Style Selector="Border.template-badge">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="Border.count-badge">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Padding" Value="8,1"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ===== Typography ===== -->
+        <Style Selector="TextBlock.panel-title">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="LetterSpacing" Value="0.2"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="TextBlock.card-title">
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="LetterSpacing" Value="1.0"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTertiaryForeground}"/>
+        </Style>
+
+        <Style Selector="TextBlock.field-label">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="Margin" Value="1,0,0,0"/>
+        </Style>
+
+        <Style Selector="TextBlock.hint-text">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="LineHeight" Value="18"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style Selector="TextBlock.badge-text">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+        </Style>
+
+        <Style Selector="TextBlock.empty-card-hint">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ===== Buttons ===== -->
+        <Style Selector="Button.resume-btn">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.resume-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Button.resume-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrongBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.resume-btn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.resume-btn:disabled">
+            <Setter Property="Opacity" Value="0.45"/>
+        </Style>
+
+        <Style Selector="Button.resume-btn.primary /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemePrimaryButtonBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemePrimaryButtonForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.resume-btn.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemePrimaryButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemePrimaryButtonForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.resume-btn.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemePrimaryButtonBackground}"/>
+            <Setter Property="Opacity" Value="0.86"/>
+        </Style>
+
+        <Style Selector="Button.resume-btn.accent /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="Button.resume-btn.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentForeground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <Style Selector="Button.resume-btn.ghost /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.resume-btn.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="Button.icon-btn">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.icon-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.icon-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.icon-btn Path">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="StrokeThickness" Value="1.45"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="14"/>
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.icon-btn:pointerover Path">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+
+        <Style Selector="Button.remove-btn">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.remove-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.remove-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeDangerSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeDangerBrush}"/>
+        </Style>
+        <Style Selector="Path.remove-icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeTertiaryForeground}"/>
+            <Setter Property="StrokeThickness" Value="1.5"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Height" Value="10"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.remove-btn:pointerover Path.remove-icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeDangerBrush}"/>
+        </Style>
+
+        <Style Selector="Button.add-btn">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.add-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrongBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Button.add-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <!-- Section navigation -->
+        <Style Selector="Button.section-pill">
+            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="Margin" Value="0,0,2,4"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.section-pill /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+        </Style>
+        <Style Selector="Button.section-pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.section-pill.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="Button.section-pill.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <!-- ===== Inputs ===== -->
+        <Style Selector="TextBox.field-input">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeTextBoxBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="TextBox.style-number">
+            <Setter Property="Width" Value="58"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style Selector="TextBox.title-input">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="11,8"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeTextBoxBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="ComboBox.template-combo">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeTextBoxBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="ComboBox.preview-template-combo">
+            <Setter Property="Width" Value="124"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="Padding" Value="8,2,4,2"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeTextBoxBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.preview-zoom-btn">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="MinWidth" Value="26"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.preview-zoom-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.preview-zoom-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="TextBlock.preview-zoom-label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="MinWidth" Value="36"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="GridSplitter.splitter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="GridSplitter.splitter:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+        </Style>
+
+        <Style Selector="Border.inline-editor">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="2"/>
+        </Style>
+        <Style Selector="TextBox.inline-editor-box">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="AcceptsReturn" Value="False"/>
+        </Style>
+
+        <!-- ===== Resume list ===== -->
+        <Style Selector="ListBox.resume-list">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style Selector="ListBox.resume-list ListBoxItem">
+            <Setter Property="Padding" Value="11,10"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.14"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.14"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="ListBox.resume-list ListBoxItem:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrongBrush}"/>
+        </Style>
+        <Style Selector="ListBox.resume-list ListBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="ListBox.resume-list ListBoxItem:selected:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="ListBox.resume-list ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+        <!-- ===== Shared rich-text preview palette ===== -->
+        <Style Selector="Border.code-block">
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Margin" Value="12,4,12,8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.code-text">
+            <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+        <Style Selector="Border.blockquote-block">
+            <Setter Property="Margin" Value="12,4,12,8"/>
+            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="CornerRadius" Value="0,7,7,0"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.blockquote-text">
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="22"/>
+        </Style>
+        <Style Selector="Border.hr-block">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="Margin" Value="12,10"/>
+        </Style>
+        <Style Selector="Border.list-item">
+            <Setter Property="Margin" Value="12,1,12,1"/>
+            <Setter Property="Padding" Value="0,2"/>
+        </Style>
+        <Style Selector="TextBlock.list-text">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="22"/>
+        </Style>
+        <Style Selector="TextBlock.list-bullet">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Border.empty-text">
+            <Setter Property="Padding" Value="12,20"/>
+        </Style>
+        <Style Selector="TextBlock.empty-hint">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="TextBlock.table-preview-text">
+            <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+            <Setter Property="Margin" Value="12,4,12,8"/>
+        </Style>
+    </UserControl.Styles>
+
+
+    <Grid ColumnDefinitions="224,8,*,8,1.05*" RowDefinitions="*,Auto">
+        <!-- ===== Left: resume list ===== -->
+        <Border Grid.Column="0" Classes="resume-panel">
+            <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="12">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="2,2,2,10">
+                    <TextBlock Classes="panel-title" Text="{DynamicResource str_resume_list_title}"/>
+                    <Border Grid.Column="1" Classes="count-badge">
+                        <TextBlock Text="{Binding Resumes.Count}" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ThemeSecondaryForeground}"/>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,10">
+                    <Button Classes="resume-btn primary" Command="{Binding NewResumeCommand}"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Path Data="M 8,2.8 V 13.2 M 2.8,8 H 13.2" Stroke="{DynamicResource ThemePrimaryButtonForeground}" StrokeThickness="1.6" StrokeLineCap="Round" Stretch="Uniform" Width="11" Height="11" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource str_resume_new}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="1" Classes="resume-btn ghost" Margin="4,0,0,0"
+                            Command="{Binding ImportResumeCommand}"
+                            Content="{DynamicResource str_resume_import}"/>
+                    <Button Grid.Column="2" Classes="icon-btn" Margin="2,0,0,0"
+                            Command="{Binding RefreshCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_refresh}">
+                        <Path Data="M 12,6 A 5,5 0 1 0 13,9 M 12,2 V 6 H 8"/>
+                    </Button>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <ListBox Classes="resume-list"
+                             ItemsSource="{Binding Resumes}"
+                             SelectedItem="{Binding SelectedResume}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ResumeListItem">
+                                <StackPanel Spacing="5">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12"
+                                                   Foreground="{DynamicResource ThemeForeground}"
+                                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="1" Classes="template-badge" Margin="6,0,0,0">
+                                            <TextBlock Classes="badge-text" Text="{Binding TemplateName}"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="10.5"
+                                               Foreground="{DynamicResource ThemeSecondaryForeground}"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding UpdatedText}" FontSize="9.5"
+                                               Foreground="{DynamicResource ThemeSecondaryForeground}"
+                                               Opacity="0.75"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel IsVisible="{Binding HasNoResumes}" VerticalAlignment="Top" Margin="8,18,8,0" Spacing="6">
+                        <TextBlock Classes="empty-card-hint" Text="{DynamicResource str_resume_empty_list}"/>
+                    </StackPanel>
+                </Grid>
+
+                <Button Grid.Row="3" Classes="resume-btn ghost" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Margin="0,10,0,0"
+                        Command="{Binding ShowMcpInfoCommand}"
+                        ToolTip.Tip="{Binding DataDirText}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse Width="6" Height="6" Fill="{DynamicResource ThemeReadyDotColor}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource str_resume_mcp_button}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <GridSplitter Grid.Column="1" Classes="splitter" Width="8"
+                      ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                      ToolTip.Tip="{DynamicResource str_resume_splitter_tip}"/>
+
+        <!-- ===== Middle: structured editor ===== -->
+        <Border Grid.Column="2" Classes="resume-panel">
+            <Grid RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="16,14,16,10">
+                    <TextBlock Classes="panel-title" Text="{DynamicResource str_resume_editor_title}"/>
+                    <TextBlock Grid.Column="1" Classes="hint-text" Text="{DynamicResource str_resume_autosave_hint}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0"
+                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" FontSize="10"/>
+                </Grid>
+
+                <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*">
+                    <!-- Title + template -->
+                    <StackPanel Grid.Row="0" Spacing="8" Margin="16,0,16,10">
+                        <TextBox Classes="title-input"
+                                 Watermark="{DynamicResource str_resume_title_placeholder}"
+                                 Text="{Binding Title}"/>
+                        <StackPanel Spacing="4">
+                            <TextBlock Classes="field-label" Text="{DynamicResource str_resume_template}"/>
+                            <ComboBox Classes="template-combo" ItemsSource="{Binding TemplateOptions}"
+                                      SelectedItem="{Binding SelectedTemplate}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ResumeTemplateOption">
+                                        <TextBlock Text="{Binding DisplayName}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Classes="hint-text" Text="{Binding SelectedTemplate.Description}" FontSize="10.5"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Section navigation pills -->
+                    <WrapPanel Grid.Row="1" Margin="16,0,10,6">
+                        <Button Classes="section-pill" Classes.active="{Binding IsBasicSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="basic"
+                                Content="{DynamicResource str_resume_section_basic}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsSkillsSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="skills"
+                                Content="{DynamicResource str_resume_section_skills}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsSelfEvaluationSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="selfEvaluation"
+                                Content="{DynamicResource str_resume_section_self_eval}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsExperienceSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="experience"
+                                Content="{DynamicResource str_resume_section_experience}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsProjectsSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="projects"
+                                Content="{DynamicResource str_resume_section_projects}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsEducationSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="education"
+                                Content="{DynamicResource str_resume_section_education}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsPublicationsSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="publications"
+                                Content="{DynamicResource str_resume_section_publications}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsCustomSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="custom"
+                                Content="{DynamicResource str_resume_section_custom}"/>
+                        <Button Classes="section-pill" Classes.active="{Binding IsStyleSection}"
+                                Command="{Binding SelectSectionCommand}" CommandParameter="style"
+                                Content="{DynamicResource str_resume_section_style}"/>
+                    </WrapPanel>
+
+                    <!-- Active section form -->
+                    <ScrollViewer Grid.Row="2" Padding="16,0,16,16" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Spacing="10">
+                            <!-- Basic -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsBasicSection}">
+                                <Border Classes="card">
+                                    <StackPanel Spacing="10">
+                                        <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4" Margin="0,0,0,10">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_name}"/>
+                                                <TextBox Classes="field-input" Text="{Binding Name}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="2" Spacing="4" Margin="0,0,0,10">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_headline}"/>
+                                                <TextBox Classes="field-input" Text="{Binding Headline}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4" Margin="0,0,0,10">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_email}"/>
+                                                <TextBox Classes="field-input" Text="{Binding Email}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="2" Spacing="4" Margin="0,0,0,10">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_phone}"/>
+                                                <TextBox Classes="field-input" Text="{Binding Phone}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="4" Margin="0,0,0,10">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_location}"/>
+                                                <TextBox Classes="field-input" Text="{Binding Location}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="2" Spacing="4" Margin="0,0,0,10">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_birth}"/>
+                                                <TextBox Classes="field-input" Text="{Binding BirthDate}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="3" Grid.Column="0" Spacing="4">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_status}"/>
+                                                <TextBox Classes="field-input" Text="{Binding EmploymentStatus}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Classes="card">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Classes="card-title" Text="{DynamicResource str_resume_custom_fields_title}"/>
+                                        <ItemsControl ItemsSource="{Binding CustomFields}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:CustomFieldEditor">
+                                                    <Grid ColumnDefinitions="*,10,*,10,Auto" Margin="0,0,0,6">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_custom_label}"
+                                                                 Text="{Binding Label}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_custom_value}"
+                                                                 Text="{Binding Value}"/>
+                                                        <Button Grid.Column="4" Classes="remove-btn"
+                                                                ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                Command="{Binding $parent[UserControl].DataContext.RemoveCustomFieldCommand}"
+                                                                CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Button Classes="add-btn" Content="{DynamicResource str_resume_add_custom_field}"
+                                                Command="{Binding AddCustomFieldCommand}"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Skills -->
+                            <Border Classes="card" IsVisible="{Binding IsSkillsSection}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Classes="hint-text" Text="{DynamicResource str_resume_skills_placeholder}"/>
+                                    <TextBox Classes="field-input" AcceptsReturn="True" TextWrapping="Wrap"
+                                             MinHeight="220" VerticalContentAlignment="Top"
+                                             Text="{Binding SkillsText}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Self evaluation -->
+                            <Border Classes="card" IsVisible="{Binding IsSelfEvaluationSection}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Classes="hint-text" Text="{DynamicResource str_resume_self_eval_placeholder}"/>
+                                    <TextBox Classes="field-input" AcceptsReturn="True" TextWrapping="Wrap"
+                                             MinHeight="180" VerticalContentAlignment="Top"
+                                             Text="{Binding SelfEvaluationText}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Experience -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsExperienceSection}">
+                                <Border Classes="card" IsVisible="{Binding HasNoExperience}" Padding="16,18">
+                                    <TextBlock Classes="empty-card-hint" Text="{DynamicResource str_resume_empty_experience}"/>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Experience}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ExperienceEditor">
+                                            <Border Classes="card" Margin="0,0,0,8">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnDefinitions="*,10,*,10,Auto">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_company}"
+                                                                 Text="{Binding Company}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_position}"
+                                                                 Text="{Binding Position}"/>
+                                                        <Button Grid.Column="4" Classes="remove-btn"
+                                                                ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                Command="{Binding $parent[UserControl].DataContext.RemoveExperienceCommand}"
+                                                                CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                    </Grid>
+                                                    <TextBox Classes="field-input"
+                                                             Watermark="{DynamicResource str_resume_field_date}"
+                                                             Text="{Binding Date}"/>
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_details}"/>
+                                                        <TextBox Classes="field-input" AcceptsReturn="True"
+                                                                 TextWrapping="Wrap" MinHeight="86"
+                                                                 VerticalContentAlignment="Top"
+                                                                 Text="{Binding DetailsText}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Classes="add-btn" Content="{DynamicResource str_resume_add_experience}"
+                                        Command="{Binding AddExperienceCommand}"/>
+                            </StackPanel>
+
+                            <!-- Projects -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsProjectsSection}">
+                                <Border Classes="card" IsVisible="{Binding HasNoProjects}" Padding="16,18">
+                                    <TextBlock Classes="empty-card-hint" Text="{DynamicResource str_resume_empty_projects}"/>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Projects}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ProjectEditor">
+                                            <Border Classes="card" Margin="0,0,0,8">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnDefinitions="*,10,*,10,Auto">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_project_name}"
+                                                                 Text="{Binding Name}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_role}"
+                                                                 Text="{Binding Role}"/>
+                                                        <Button Grid.Column="4" Classes="remove-btn"
+                                                                ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                Command="{Binding $parent[UserControl].DataContext.RemoveProjectCommand}"
+                                                                CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="*,10,*,10,*">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_date}"
+                                                                 Text="{Binding Date}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_link}"
+                                                                 Text="{Binding Link}"/>
+                                                        <TextBox Grid.Column="4" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_link_label}"
+                                                                 Text="{Binding LinkLabel}"/>
+                                                    </Grid>
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_description}"/>
+                                                        <TextBox Classes="field-input" AcceptsReturn="True"
+                                                                 TextWrapping="Wrap" MinHeight="86"
+                                                                 VerticalContentAlignment="Top"
+                                                                 Text="{Binding DescriptionText}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Classes="add-btn" Content="{DynamicResource str_resume_add_project}"
+                                        Command="{Binding AddProjectCommand}"/>
+                            </StackPanel>
+
+                            <!-- Education -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsEducationSection}">
+                                <Border Classes="card" IsVisible="{Binding HasNoEducation}" Padding="16,18">
+                                    <TextBlock Classes="empty-card-hint" Text="{DynamicResource str_resume_empty_education}"/>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Education}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:EducationEditor">
+                                            <Border Classes="card" Margin="0,0,0,8">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnDefinitions="*,10,*,10,Auto">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_school}"
+                                                                 Text="{Binding School}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_major}"
+                                                                 Text="{Binding Major}"/>
+                                                        <Button Grid.Column="4" Classes="remove-btn"
+                                                                ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                Command="{Binding $parent[UserControl].DataContext.RemoveEducationCommand}"
+                                                                CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="*,10,*,10,*">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_degree}"
+                                                                 Text="{Binding Degree}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_start}"
+                                                                 Text="{Binding StartDate}"/>
+                                                        <TextBox Grid.Column="4" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_end}"
+                                                                 Text="{Binding EndDate}"/>
+                                                    </Grid>
+                                                    <TextBox Classes="field-input"
+                                                             Watermark="{DynamicResource str_resume_field_gpa}"
+                                                             Text="{Binding Gpa}"/>
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_description}"/>
+                                                        <TextBox Classes="field-input" AcceptsReturn="True"
+                                                                 TextWrapping="Wrap" MinHeight="68"
+                                                                 VerticalContentAlignment="Top"
+                                                                 Text="{Binding DescriptionText}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Classes="add-btn" Content="{DynamicResource str_resume_add_education}"
+                                        Command="{Binding AddEducationCommand}"/>
+                            </StackPanel>
+
+                            <!-- Publications -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsPublicationsSection}">
+                                <Border Classes="card" IsVisible="{Binding HasNoPublications}" Padding="16,18">
+                                    <TextBlock Classes="empty-card-hint" Text="{DynamicResource str_resume_empty_publications}"/>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Publications}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PublicationEditor">
+                                            <Border Classes="card" Margin="0,0,0,8">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnDefinitions="*,10,Auto">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_pub_title}"
+                                                                 Text="{Binding Title}"/>
+                                                        <Button Grid.Column="2" Classes="remove-btn"
+                                                                ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                Command="{Binding $parent[UserControl].DataContext.RemovePublicationCommand}"
+                                                                CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="*,10,*">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_authors}"
+                                                                 Text="{Binding Authors}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_highlight_author}"
+                                                                 Text="{Binding HighlightedAuthor}"/>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="*,10,*">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_venue}"
+                                                                 Text="{Binding Venue}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_date}"
+                                                                 Text="{Binding Date}"/>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="*,10,*">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_status_pub}"
+                                                                 Text="{Binding Status}"/>
+                                                        <TextBox Grid.Column="2" Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_field_link}"
+                                                                 Text="{Binding Link}"/>
+                                                    </Grid>
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Classes="field-label" Text="{DynamicResource str_resume_field_description}"/>
+                                                        <TextBox Classes="field-input" AcceptsReturn="True"
+                                                                 TextWrapping="Wrap" MinHeight="64"
+                                                                 VerticalContentAlignment="Top"
+                                                                 Text="{Binding DescriptionText}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Classes="add-btn" Content="{DynamicResource str_resume_add_publication}"
+                                        Command="{Binding AddPublicationCommand}"/>
+                            </StackPanel>
+
+                            <!-- Custom sections -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsCustomSection}">
+                                <Border Classes="card" IsVisible="{Binding HasNoCustomSections}" Padding="16,18">
+                                    <TextBlock Classes="empty-card-hint" Text="{DynamicResource str_resume_empty_custom}"/>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding CustomSections}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:CustomSectionEditor">
+                                            <Border Classes="card" Margin="0,0,0,8">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnDefinitions="*,10,Auto">
+                                                        <TextBox Classes="field-input"
+                                                                 Watermark="{DynamicResource str_resume_custom_section_title}"
+                                                                 Text="{Binding Title}"/>
+                                                        <Button Grid.Column="2" Classes="remove-btn"
+                                                                ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                Command="{Binding $parent[UserControl].DataContext.RemoveCustomSectionCommand}"
+                                                                CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                    </Grid>
+                                                    <ItemsControl ItemsSource="{Binding Items}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:CustomItemEditor">
+                                                                <Border Classes="subcard">
+                                                                    <StackPanel Spacing="6">
+                                                                        <Grid ColumnDefinitions="*,10,*,10,Auto">
+                                                                            <TextBox Classes="field-input"
+                                                                                     Watermark="{DynamicResource str_resume_custom_item_title}"
+                                                                                     Text="{Binding Title}"/>
+                                                                            <TextBox Grid.Column="2" Classes="field-input"
+                                                                                     Watermark="{DynamicResource str_resume_custom_item_subtitle}"
+                                                                                     Text="{Binding Subtitle}"/>
+                                                                            <Button Grid.Column="4" Classes="remove-btn"
+                                                                                    ToolTip.Tip="{DynamicResource str_resume_remove}"
+                                                                                    Command="{Binding $parent[UserControl].DataContext.RemoveCustomItemCommand}"
+                                                                                    CommandParameter="{Binding}"><Path Classes="remove-icon" Data="M 3.4,3.4 L 10.6,10.6 M 10.6,3.4 L 3.4,10.6"/></Button>
+                                                                        </Grid>
+                                                                        <TextBox Classes="field-input"
+                                                                                 Watermark="{DynamicResource str_resume_custom_item_date}"
+                                                                                 Text="{Binding DateRange}"/>
+                                                                        <TextBox Classes="field-input" AcceptsReturn="True"
+                                                                                 TextWrapping="Wrap" MinHeight="56"
+                                                                                 VerticalContentAlignment="Top"
+                                                                                 Watermark="{DynamicResource str_resume_field_description}"
+                                                                                 Text="{Binding DescriptionText}"/>
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <Button Classes="add-btn" Content="{DynamicResource str_resume_add_item}"
+                                                            Command="{Binding $parent[UserControl].DataContext.AddCustomItemCommand}"
+                                                            CommandParameter="{Binding}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Classes="add-btn" Content="{DynamicResource str_resume_add_custom_section}"
+                                        Command="{Binding AddCustomSectionCommand}"/>
+                            </StackPanel>
+
+                            <!-- Style settings -->
+                            <StackPanel Spacing="10" IsVisible="{Binding IsStyleSection}">
+                                <Border Classes="card">
+                                    <StackPanel Spacing="10">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Classes="card-title" Text="{DynamicResource str_resume_style_font}"/>
+                                            <ComboBox Classes="template-combo" ItemsSource="{Binding FontOptions}"
+                                                      SelectedItem="{Binding SelectedFontOption}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:ResumeOption">
+                                                        <TextBlock Text="{Binding Label}"/>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Classes="card-title" Text="{DynamicResource str_resume_style_theme_color}"/>
+                                            <TextBox Classes="field-input" Text="{Binding ThemeColor}" Watermark="#000000"/>
+                                            <TextBlock Classes="hint-text" FontSize="10"
+                                                       Text="{DynamicResource str_resume_style_color_hint}"/>
+                                            <ItemsControl ItemsSource="{Binding ThemeColorPresets}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:ResumeColorOption">
+                                                        <Button Width="22" Height="22" Padding="0" Margin="0,0,6,6"
+                                                                CornerRadius="11" BorderThickness="1"
+                                                                BorderBrush="{DynamicResource ThemeBorderBrush}"
+                                                                Background="{Binding Brush}"
+                                                                ToolTip.Tip="{Binding Hex}"
+                                                                Command="{Binding $parent[UserControl].DataContext.SetThemeColorCommand}"
+                                                                CommandParameter="{Binding Hex}"/>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Classes="card">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Classes="card-title" Text="{DynamicResource str_resume_style_typography}"/>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_base_font}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding BaseFontSize, StringFormat='{}{0:F0}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="8" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                    Value="{Binding BaseFontSize}"/>
+                                        </StackPanel>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_header_font}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding HeaderSize, StringFormat='{}{0:F0}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="8" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                    Value="{Binding HeaderSize}"/>
+                                        </StackPanel>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_subheader_font}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding SubheaderSize, StringFormat='{}{0:F0}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="8" Maximum="26" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                    Value="{Binding SubheaderSize}"/>
+                                        </StackPanel>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_line_height}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding LineHeight, StringFormat='{}{0:F2}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="1.1" Maximum="2.2" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                                    Value="{Binding LineHeight}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Classes="card">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Classes="card-title" Text="{DynamicResource str_resume_style_spacing}"/>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_section_spacing}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding SectionSpacing, StringFormat='{}{0:F0}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="0" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                    Value="{Binding SectionSpacing}"/>
+                                        </StackPanel>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_paragraph_spacing}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding ParagraphSpacing, StringFormat='{}{0:F0}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="0" Maximum="40" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                    Value="{Binding ParagraphSpacing}"/>
+                                        </StackPanel>
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_page_padding}"/>
+                                                <TextBox Grid.Column="1" Classes="field-input style-number"
+                                                         Text="{Binding PagePadding, StringFormat='{}{0:F0}'}"/>
+                                            </Grid>
+                                            <Slider Minimum="0" Maximum="80" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                    Value="{Binding PagePadding}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Classes="card">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Classes="card-title" Text="{DynamicResource str_resume_style_options}"/>
+                                        <CheckBox IsChecked="{Binding UseIconMode}"
+                                                  Content="{DynamicResource str_resume_style_use_icons}"
+                                                  Foreground="{DynamicResource ThemeForeground}" FontSize="12"/>
+                                        <CheckBox IsChecked="{Binding CenterSubtitle}"
+                                                  Content="{DynamicResource str_resume_style_center_subtitle}"
+                                                  Foreground="{DynamicResource ThemeForeground}" FontSize="12"/>
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Classes="field-label" Text="{DynamicResource str_resume_style_date_format}"/>
+                                            <ComboBox Classes="template-combo" ItemsSource="{Binding DateFormatOptions}"
+                                                      SelectedItem="{Binding SelectedDateFormatOption}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:ResumeOption">
+                                                        <TextBlock Text="{Binding Label}"/>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <Button Classes="add-btn" Content="{DynamicResource str_resume_style_reset}"
+                                                Command="{Binding ResetStyleCommand}"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- Empty selection overlay -->
+                <Border Grid.Row="1" IsVisible="{Binding !HasDocument}"
+                        Background="{DynamicResource ThemeSurfaceBackground}" CornerRadius="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" Margin="24">
+                        <Path Data="M 3,1 H 9.5 L 13,4.5 V 15 H 3 Z M 9.5,1 V 4.5 H 13 M 5.5,8 H 10.5 M 5.5,11 H 9"
+                              Stroke="{DynamicResource ThemeSecondaryForeground}" StrokeThickness="1.4"
+                              Stretch="Uniform" Width="34" Height="34" Opacity="0.55"
+                              HorizontalAlignment="Center"/>
+                        <TextBlock Classes="empty-hint" Text="{DynamicResource str_resume_empty_selection}"
+                                   MaxWidth="260"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <GridSplitter Grid.Column="3" Classes="splitter" Width="8"
+                      ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                      ToolTip.Tip="{DynamicResource str_resume_splitter_tip}"/>
+
+        <!-- ===== Right: live preview (interactive WYSIWYG) ===== -->
+        <Border Grid.Column="4" Classes="resume-panel">
+            <Grid RowDefinitions="Auto,Auto,Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="16,14,12,6">
+                    <TextBlock Classes="panel-title" Text="{DynamicResource str_resume_preview_title}"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <Button Classes="preview-zoom-btn" Click="OnZoomOutClick"
+                                ToolTip.Tip="{DynamicResource str_resume_preview_zoom_out}" Content="−"/>
+                        <TextBlock x:Name="ZoomLabel" Classes="preview-zoom-label" Text="100%"
+                                   ToolTip.Tip="{DynamicResource str_resume_preview_zoom_hint}"/>
+                        <Button Classes="preview-zoom-btn" Click="OnZoomInClick"
+                                ToolTip.Tip="{DynamicResource str_resume_preview_zoom_in}" Content="+"/>
+                        <Button Classes="preview-zoom-btn" Click="OnZoomFitClick"
+                                ToolTip.Tip="{DynamicResource str_resume_preview_fit}"
+                                Content="{DynamicResource str_resume_preview_fit}"/>
+                        <ComboBox Classes="preview-template-combo" Margin="4,0,0,0"
+                                  ItemsSource="{Binding TemplateOptions}" SelectedItem="{Binding SelectedTemplate}"
+                                  ToolTip.Tip="{DynamicResource str_resume_template}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ResumeTemplateOption">
+                                    <TextBlock Text="{Binding DisplayName}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel Grid.Row="1" Margin="16,0,10,4">
+                    <Button Classes="resume-btn tonal" Margin="0,0,6,6" Command="{Binding SaveCommand}"
+                            Content="{DynamicResource str_menu_save}"/>
+                    <Button Classes="resume-btn primary" Margin="0,0,6,6" Command="{Binding ExportPdfCommand}"
+                            Content="{DynamicResource str_resume_export_pdf}"/>
+                    <Button Classes="resume-btn tonal" Margin="0,0,6,6" Command="{Binding ExportHtmlCommand}"
+                            Content="{DynamicResource str_resume_export_html}"/>
+                    <Button Classes="resume-btn ghost" Margin="0,0,6,6" Command="{Binding ExportMarkdownCommand}"
+                            Content="{DynamicResource str_resume_export_markdown}"/>
+                    <Button Classes="resume-btn ghost" Margin="0,0,6,6" Command="{Binding ExportJsonCommand}"
+                            Content="{DynamicResource str_resume_export_json}"/>
+                </WrapPanel>
+
+                <TextBlock Grid.Row="2" Classes="hint-text" Margin="16,0,16,8" FontSize="10"
+                           Text="{DynamicResource str_resume_preview_hint}"/>
+
+                <Grid Grid.Row="3">
+                    <ScrollViewer x:Name="PreviewScroll" Padding="8,0,8,8"
+                                  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <Border Background="White" CornerRadius="8" ClipToBounds="True"
+                                BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
+                                BoxShadow="0 10 28 0 #26000000">
+                            <controls:ResumePreviewControl x:Name="PreviewCanvas" HorizontalAlignment="Left"/>
+                        </Border>
+                    </ScrollViewer>
+                    <Canvas x:Name="PreviewOverlay" ClipToBounds="True">
+                        <Border x:Name="InlineEditorHost" Classes="inline-editor" IsVisible="False">
+                            <TextBox x:Name="InlineEditBox" Classes="inline-editor-box"
+                                     AcceptsReturn="False" TextWrapping="Wrap"
+                                     KeyDown="OnInlineEditorKeyDown"
+                                     LostFocus="OnInlineEditorLostFocus"/>
+                        </Border>
+                    </Canvas>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- ===== Status bar ===== -->
+        <Border Grid.Row="1" Grid.ColumnSpan="5" Margin="0,10,0,0" Padding="14,7"
+                CornerRadius="10" Background="{DynamicResource ThemeStatusBarBackground}">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12"
+                           Foreground="{DynamicResource ThemeForeground}"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding DataDirText}" FontSize="10"
+                           Foreground="{DynamicResource ThemeSecondaryForeground}"
+                           Margin="12,0,0,0" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" MaxWidth="320"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

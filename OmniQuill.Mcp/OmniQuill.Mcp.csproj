@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>OmniQuill.Mcp</AssemblyName>
+    <RootNamespace>OmniQuill.Mcp</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OmniQuill.Resume\OmniQuill.Resume.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Bundled CJK fallback font for the resume PDF page-count probe / export. -->
+    <Content Include="..\OmniQuill\Resources\Fonts\SimSun.ttf" Link="Resources\Fonts\SimSun.ttf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

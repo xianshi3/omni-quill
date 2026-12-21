@@ -1,4 +1,4 @@
-﻿using PdfSharpCore;
+using PdfSharpCore;
 using PdfSharpCore.Drawing;
 using PdfSharpCore.Fonts;
 using PdfSharpCore.Pdf;
@@ -29,7 +29,7 @@ namespace OmniQuill.Services
         /// </summary>
         static MarkdownToPdfService()
         {
-            GlobalFontSettings.FontResolver = new CustomFontResolver();
+            PdfFontRegistry.EnsureRegistered();
         }
 
         /// <summary>
@@ -691,52 +691,4 @@ namespace OmniQuill.Services
         }
     }
 
-    /// <summary>
-    /// Provides font resolution for PdfSharpCore, using a bundled SimSun font file.
-    /// </summary>
-    public class CustomFontResolver : IFontResolver
-    {
-        public const string DefaultCodeFont = "SimSun";
-
-        private static byte[]? _simSunCache;
-        private static readonly object _lock = new();
-
-        private static string FontPath =>
-            Path.Combine(AppContext.BaseDirectory, "Resources", "Fonts", "SimSun.ttf");
-
-        public string DefaultFontName => DefaultCodeFont;
-
-        /// <summary>
-        /// Always resolves to "SimSun" regardless of the requested family.
-        /// </summary>
-        public FontResolverInfo? ResolveTypeface(string familyName, bool isBold, bool isItalic)
-        {
-            return new FontResolverInfo("SimSun", isBold, isItalic);
-        }
-
-        /// <summary>
-        /// Reads and caches the SimSun font bytes from the Resources/Fonts directory.
-        /// </summary>
-        public byte[] GetFont(string faceName)
-        {
-            // Return cached bytes if already loaded.
-            if (_simSunCache != null) return _simSunCache;
-
-            var fontPath = FontPath;
-            if (!File.Exists(fontPath))
-                throw new FileNotFoundException(
-                    $"SimSun font not found at: {fontPath}. " +
-                    $"Base directory: {AppContext.BaseDirectory}. " +
-                    "Ensure the font is copied to the output directory (Resources/Fonts/SimSun.ttf).");
-
-            // Thread-safe lazy loading of the font file.
-            lock (_lock)
-            {
-                _simSunCache ??= File.ReadAllBytes(fontPath);
-            }
-
-            return _simSunCache;
-        }
-
-    }
 }

@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="clr-namespace:OmniQuill.Views.Components"
+        x:Class="OmniQuill.Views.McpInfoDialog"
+        Icon="/Assets/omniquill.ico"
+        Title="MCP"
+        Width="760" Height="626"
+        SystemDecorations="None"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource ThemeBackground}"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Window.Styles>
+        <Style Selector="Border.mcp-card">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+        <Style Selector="TextBlock.mcp-title">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="TextBlock.mcp-desc">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+        <Style Selector="TextBlock.mcp-label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTertiaryForeground}"/>
+            <Setter Property="LetterSpacing" Value="1.0"/>
+        </Style>
+        <Style Selector="TextBox.mcp-text">
+            <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="LineHeight" Value="18"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+        </Style>
+        <Style Selector="Button.mcp-btn">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+    <components:DialogTitleBar Grid.Row="0" Title="{DynamicResource str_resume_mcp_title}"/>
+    <Border Grid.Row="1" Classes="mcp-card" Margin="12,0,12,12">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+            <TextBlock Classes="mcp-title" Text="{DynamicResource str_resume_mcp_title}"/>
+            <TextBlock Grid.Row="1" Classes="mcp-desc" Margin="0,8,0,18"
+                       Text="{DynamicResource str_resume_mcp_desc}"/>
+
+            <StackPanel Grid.Row="2" Spacing="6" Margin="0,0,0,14">
+                <TextBlock Classes="mcp-label" Text="{DynamicResource str_resume_mcp_data_dir}"/>
+                <TextBox Name="DataDirBox" Classes="mcp-text" IsReadOnly="True" TextWrapping="Wrap"
+                         MinHeight="0" Padding="12,8"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="3" Classes="mcp-label" Text="{DynamicResource str_resume_mcp_config_label}" Margin="0,0,0,6"/>
+            <TextBox Grid.Row="4" Name="ConfigBox" Classes="mcp-text" IsReadOnly="True"
+                     AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalContentAlignment="Top"/>
+            <Grid Grid.Row="5" ColumnDefinitions="*,Auto,Auto" Margin="0,14,0,0">
+                <TextBlock Name="CopyStatus" VerticalAlignment="Center" FontSize="12"
+                           Foreground="{DynamicResource ThemeReadyDotColor}"/>
+                <Button Grid.Column="1" Classes="primary mcp-btn" Click="OnCopyClick"
+                        Content="{DynamicResource str_resume_mcp_copy}"/>
+                <Button Grid.Column="2" Classes="tonal mcp-btn" Click="OnCloseClick" Margin="8,0,0,0"
+                        Content="{DynamicResource str_resume_mcp_close}"/>
+            </Grid>
+        </Grid>
+    </Border>
+    </Grid>
+</Window>

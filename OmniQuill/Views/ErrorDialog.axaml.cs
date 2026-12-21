@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 
 namespace OmniQuill.Views
@@ -10,6 +11,10 @@ namespace OmniQuill.Views
         public ErrorDialog()
         {
             InitializeComponent();
+            KeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Escape) Close();
+            };
         }
 
         /// <summary>Gets or sets the error text displayed in the dialog.</summary>

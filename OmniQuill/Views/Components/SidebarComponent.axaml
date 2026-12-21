@@ -7,228 +7,205 @@
     <UserControl.Styles>
         <Style Selector="Border.sidebar-bg">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="16"/>
-            <Setter Property="MinWidth" Value="200"/>
-            <Setter Property="MaxWidth" Value="300"/>
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.35"/>
-                </Transitions>
-            </Setter>
+            <Setter Property="Padding" Value="18,18,14,18"/>
+            <Setter Property="MinWidth" Value="224"/>
+            <Setter Property="MaxWidth" Value="292"/>
         </Style>
 
-        <Style Selector="Border.setting-card">
-            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="Padding" Value="14,12"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.35"/>
-                    <BrushTransition Property="BorderBrush" Duration="0:0:0.3"/>
-                </Transitions>
-            </Setter>
+        <Style Selector="TextBlock.section-label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTertiaryForeground}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="LetterSpacing" Value="0.5"/>
         </Style>
 
         <Style Selector="TextBlock.setting-label">
-            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
 
         <Style Selector="ComboBox.setting-combo">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="Padding" Value="8,3"/>
-            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="10,6"/>
         </Style>
 
         <Style Selector="Slider.setting-slider">
             <Setter Property="IsSnapToTickEnabled" Value="True"/>
             <Setter Property="TickFrequency" Value="1"/>
+            <Setter Property="Margin" Value="0,2,0,0"/>
         </Style>
 
         <Style Selector="TextBox.setting-input">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeStatValueColor}"/>
-            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="Padding" Value="6,1"/>
-            <Setter Property="Width" Value="52"/>
-            <Setter Property="Height" Value="24"/>
-            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Width" Value="48"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="MinHeight" Value="26"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
             <Setter Property="MaxLength" Value="4"/>
-        </Style>
-        <Style Selector="TextBox.setting-input:focus-within">
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
         </Style>
 
         <Style Selector="Border.card-divider">
             <Setter Property="Height" Value="1"/>
             <Setter Property="Background" Value="{DynamicResource ThemeBorderBrush}"/>
-            <Setter Property="Opacity" Value="0.15"/>
-            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Margin" Value="0,2"/>
         </Style>
 
         <Style Selector="Button.sidebar-toggle">
-            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Padding" Value="8,7"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="FontSize" Value="11.5"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.12"/>
-                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12"/>
-                </Transitions>
-            </Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="7"/>
         </Style>
-        <Style Selector="Button.sidebar-toggle:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        <Style Selector="Button.sidebar-toggle Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="StrokeThickness" Value="1.4"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="13"/>
+            <Setter Property="Height" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
-        <Style Selector="Button.sidebar-toggle:pressed">
-            <Setter Property="RenderTransform" Value="scale(0.95)"/>
+        <Style Selector="Button.sidebar-toggle:pointerover Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
         </Style>
 
-        <Style Selector="TextBlock.section-label">
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="LetterSpacing" Value="1.2"/>
-        </Style>
-
-        <Style Selector="Border.recent-card">
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
-            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.35"/>
-                    <BrushTransition Property="BorderBrush" Duration="0:0:0.3"/>
-                </Transitions>
-            </Setter>
-        </Style>
         <Style Selector="Button.recent-file-btn">
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="Padding" Value="6,5"/>
-            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8,7"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+        <Style Selector="Button.recent-file-btn Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeTertiaryForeground}"/>
+            <Setter Property="StrokeThickness" Value="1.35"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style Selector="Button.recent-file-btn:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeStatValueColor}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
         </Style>
-        <Style Selector="Button.recent-file-btn:first-child">
-            <Setter Property="Margin" Value="0"/>
+        <Style Selector="Button.recent-file-btn:pointerover Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <Style Selector="Border.stat-chip">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
         </Style>
     </UserControl.Styles>
 
     <Border Classes="sidebar-bg">
-        <ScrollViewer>
-            <StackPanel Spacing="14">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="18">
 
-                <!-- ===== Settings ===== -->
-                <StackPanel Spacing="8">
+                <!-- Export options -->
+                <StackPanel Spacing="12">
                     <TextBlock Text="{DynamicResource str_sidebar_export_options}" Classes="section-label"/>
-                    <Border Classes="setting-card">
-                        <StackPanel Spacing="10">
-                            <StackPanel Spacing="4">
-                                <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_page_size}"/>
-                                <ComboBox Classes="setting-combo"
-                                          ItemsSource="{Binding PageSizeOptions}"
-                                          SelectedItem="{Binding PageSize}"
-                                          HorizontalAlignment="Stretch"/>
-                            </StackPanel>
-                            <StackPanel Spacing="4">
-                                <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_font}"/>
-                                <ComboBox Classes="setting-combo"
-                                          ItemsSource="{Binding FontOptions}"
-                                          SelectedItem="{Binding ExportFont}"
-                                          HorizontalAlignment="Stretch"/>
-                            </StackPanel>
-                            <Border Classes="card-divider"/>
-                            <StackPanel Spacing="4">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_margin}"/>
-                                    <TextBox Classes="setting-input"
-                                             Text="{Binding PageMargin, StringFormat='{}{0:F0}'}"/>
-                                </Grid>
-                                <Slider Classes="setting-slider"
-                                        Value="{Binding PageMargin}"
-                                        Maximum="50"/>
-                            </StackPanel>
-                            <StackPanel Spacing="4">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_font_size}"/>
-                                    <TextBox Classes="setting-input"
-                                             Text="{Binding FontSize, StringFormat='{}{0:F0}'}"/>
-                                </Grid>
-                                <Slider Classes="setting-slider"
-                                        Value="{Binding FontSize}"
-                                        Minimum="12" Maximum="24"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_page_size}"/>
+                        <ComboBox Classes="setting-combo"
+                                  ItemsSource="{Binding PageSizeOptions}"
+                                  SelectedItem="{Binding PageSize}"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_font}"/>
+                        <ComboBox Classes="setting-combo"
+                                  ItemsSource="{Binding FontOptions}"
+                                  SelectedItem="{Binding ExportFont}"/>
+                    </StackPanel>
+
+                    <Border Classes="card-divider" Margin="0,2"/>
+
+                    <StackPanel Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_margin}"/>
+                            <TextBox Grid.Column="1" Classes="setting-input"
+                                     Text="{Binding PageMargin, StringFormat='{}{0:F0}'}"/>
+                        </Grid>
+                        <Slider Classes="setting-slider" Value="{Binding PageMargin}" Maximum="50"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="setting-label" Text="{DynamicResource str_sidebar_font_size}"/>
+                            <TextBox Grid.Column="1" Classes="setting-input"
+                                     Text="{Binding FontSize, StringFormat='{}{0:F0}'}"/>
+                        </Grid>
+                        <Slider Classes="setting-slider" Value="{Binding FontSize}" Minimum="12" Maximum="24"/>
+                    </StackPanel>
                 </StackPanel>
 
-                <!-- ===== Language / Theme ===== -->
+                <Border Classes="card-divider"/>
+
+                <!-- Language / theme -->
                 <Grid ColumnDefinitions="*,8,*">
-                    <Button Classes="sidebar-toggle" Command="{Binding SwitchLanguageCommand}">
-                        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
-                            <Path Data="M 2,4 L 10,4 M 2,8 L 8,8 M 2,12 L 6,12 M 3,2 V 14"
-                                  Stroke="{DynamicResource ThemeSecondaryForeground}"
-                                  StrokeThickness="1.5" Stretch="Uniform" Width="13" Height="13"/>
-                            <TextBlock Text="{Binding LanguageButtonText}"/>
+                    <Button Classes="tonal sidebar-toggle" Command="{Binding SwitchLanguageCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                            <Path Classes="icon"
+                                  Data="M 8,1.8 C 4.6,1.8 1.8,4.6 1.8,8 C 1.8,11.4 4.6,14.2 8,14.2 C 11.4,14.2 14.2,11.4 14.2,8 C 14.2,4.6 11.4,1.8 8,1.8 Z M 1.8,8 H 14.2 M 8,1.8 C 6.2,3.6 5.2,5.7 5.2,8 C 5.2,10.3 6.2,12.4 8,14.2 C 9.8,12.4 10.8,10.3 10.8,8 C 10.8,5.7 9.8,3.6 8,1.8 Z"/>
+                            <TextBlock Text="{Binding LanguageButtonText}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Grid.Column="2" Classes="sidebar-toggle" Command="{Binding SwitchThemeCommand}">
-                        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
-                            <Path Data="M 8,2 C 5,2 3,5 3,8 C 3,11 5,14 8,14 C 10,14 12,12 13,10 C 8,10 5,7 8,2"
-                                  Stroke="{DynamicResource ThemeSecondaryForeground}"
-                                  StrokeThickness="1.5" Stretch="Uniform" Width="13" Height="13"/>
-                            <TextBlock Text="{Binding CurrentTheme}"/>
+                    <Button Grid.Column="2" Classes="tonal sidebar-toggle" Command="{Binding SwitchThemeCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                            <Path Classes="icon"
+                                  Data="M 8,1.8 A 6.2,6.2 0 1 1 8,14.2 A 6.2,6.2 0 1 1 8,1.8 Z M 8,1.8 V 14.2"/>
+                            <TextBlock Text="{Binding ThemeButtonText}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </Grid>
 
-                <!-- ===== Recent Files ===== -->
-                <StackPanel Spacing="8">
-                    <TextBlock Text="{DynamicResource str_sidebar_recent}" Classes="section-label"/>
-                    <Border Classes="recent-card">
-                        <ItemsControl ItemsSource="{Binding RecentFiles}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="x:String">
-                                    <Button Classes="recent-file-btn"
-                                            Command="{Binding $parent[UserControl].DataContext.OpenRecentFileCommand}"
-                                            CommandParameter="{Binding}">
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <Path Data="M 2,1 L 8,1 L 12,5 L 12,15 C 12,16 11,17 10,17 L 4,17 C 3,17 2,16 2,15 Z M 8,1 L 8,5 L 12,5"
-                                                  Stroke="{DynamicResource ThemeSecondaryForeground}"
-                                                  StrokeThickness="1.5" Stretch="Uniform" Width="11" Height="13"/>
-                                            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                    </Button>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </Border>
+                <Border Classes="card-divider"/>
+
+                <!-- Recent files -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{DynamicResource str_sidebar_recent}" Classes="section-label" Margin="0,0,0,2"/>
+                    <ItemsControl ItemsSource="{Binding RecentFiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="x:String">
+                                <Button Classes="ghost recent-file-btn"
+                                        Command="{Binding $parent[UserControl].DataContext.OpenRecentFileCommand}"
+                                        CommandParameter="{Binding}"
+                                        ToolTip.Tip="{Binding}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Path Classes="icon"
+                                              Data="M 3,1.6 H 9.2 L 12.6,5 V 14 H 3 Z M 9.2,1.6 V 5 H 12.6"/>
+                                        <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center" MaxWidth="196"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
 
             </StackPanel>

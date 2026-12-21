@@ -1,0 +1,174 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="clr-namespace:OmniQuill.Views.Components"
+        x:Class="OmniQuill.Views.ResumeOptimizeDialog"
+        Icon="/Assets/omniquill.ico"
+        Title="Optimize Resume"
+        Width="620" Height="730"
+        SystemDecorations="None"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource ThemeBackground}"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Window.Styles>
+        <Style Selector="Border.opt-card">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+        <Style Selector="TextBlock.opt-title">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}"/>
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="TextBlock.opt-desc">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+        <Style Selector="Border.summary-pill">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="9,4"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style Selector="TextBlock.opt-summary">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.opt-index">
+            <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="Margin" Value="0,2,16,0"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style Selector="TextBlock.opt-name">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+
+        <Style Selector="Button.opt-card">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.opt-card /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16,13"/>
+        </Style>
+        <Style Selector="Button.opt-card:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrongBrush}"/>
+        </Style>
+        <Style Selector="Button.opt-card:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="Button.opt-card:disabled">
+            <Setter Property="Opacity" Value="0.4"/>
+        </Style>
+        <Style Selector="Button.opt-card.undo /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+        </Style>
+        <Style Selector="Button.opt-card.undo:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrongBrush}"/>
+        </Style>
+
+        <Style Selector="Button.opt-close">
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+    <components:DialogTitleBar Grid.Row="0" Title="{DynamicResource str_resume_optimize_title}"/>
+    <Border Grid.Row="1" Classes="opt-card" Margin="12,0,12,12">
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+            <TextBlock Classes="opt-title" Text="{DynamicResource str_resume_optimize_title}"/>
+            <TextBlock Grid.Row="1" Classes="opt-desc" Margin="0,8,0,14"
+                       MaxWidth="520" HorizontalAlignment="Left"
+                       Text="{DynamicResource str_resume_optimize_desc}"/>
+            <Border Grid.Row="2" Classes="summary-pill" Margin="0,0,0,16">
+                <TextBlock Name="SummaryText" Classes="opt-summary"/>
+            </Border>
+
+            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                <StackPanel Spacing="8">
+                    <Button Classes="opt-card" Click="OnOnePageClick">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock Classes="opt-index" Text="01"/>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Classes="opt-name" Text="{DynamicResource str_resume_optimize_onepage_title}"/>
+                                <TextBlock Classes="opt-desc" Text="{DynamicResource str_resume_optimize_onepage_desc}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Classes="opt-card" Click="OnBeautifyClick">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock Classes="opt-index" Text="02"/>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Classes="opt-name" Text="{DynamicResource str_resume_optimize_beautify_title}"/>
+                                <TextBlock Classes="opt-desc" Text="{DynamicResource str_resume_optimize_beautify_desc}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Classes="opt-card" Click="OnFormatClick">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock Classes="opt-index" Text="03"/>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Classes="opt-name" Text="{DynamicResource str_resume_optimize_format_title}"/>
+                                <TextBlock Classes="opt-desc" Text="{DynamicResource str_resume_optimize_format_desc}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Classes="opt-card" Click="OnCondenseClick">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock Classes="opt-index" Text="04"/>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Classes="opt-name" Text="{DynamicResource str_resume_optimize_condense_title}"/>
+                                <TextBlock Classes="opt-desc" Text="{DynamicResource str_resume_optimize_condense_desc}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <Border Height="1" Background="{DynamicResource ThemeBorderBrush}" Margin="2,8,2,6"/>
+
+                    <Button Name="UndoButton" Classes="opt-card undo" Click="OnUndoClick">
+                        <StackPanel Spacing="4">
+                            <TextBlock Classes="opt-name" Text="{DynamicResource str_resume_optimize_undo_title}"/>
+                            <TextBlock Classes="opt-desc" Text="{DynamicResource str_resume_optimize_undo_desc}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+                <Button Grid.Column="1" Classes="tonal opt-close" Click="OnCloseClick"
+                        Content="{DynamicResource str_resume_optimize_close}"/>
+            </Grid>
+        </Grid>
+    </Border>
+    </Grid>
+</Window>

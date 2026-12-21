@@ -1,0 +1,567 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:OmniQuill.ViewModels"
+        xmlns:components="clr-namespace:OmniQuill.Views.Components"
+        x:Class="OmniQuill.Views.SettingsWindow"
+        Icon="/Assets/omniquill.ico"
+        x:DataType="vm:MainViewModel"
+        Title="Settings"
+        Width="904" Height="716"
+        SystemDecorations="None"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource ThemeBackground}"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Window.Styles>
+        <Style Selector="Border.settings-card">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="ClipToBounds" Value="True"/>
+        </Style>
+
+        <Style Selector="Border.nav-pane">
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="Padding" Value="14,20,14,16"/>
+        </Style>
+
+        <Style Selector="TextBlock.nav-title">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="TextBlock.nav-sub">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="17"/>
+        </Style>
+
+        <Style Selector="Button.nav-item">
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.nav-item /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style Selector="Button.nav-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.nav-item.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+        <Style Selector="Button.nav-item.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <Style Selector="TextBlock.sec-title">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="TextBlock.sec-desc">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="19"/>
+        </Style>
+        <Style Selector="TextBlock.group-label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="LetterSpacing" Value="0.6"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTertiaryForeground}"/>
+        </Style>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <!-- Mode cards -->
+        <Style Selector="Button.theme-tile">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Height" Value="88"/>
+            <Setter Property="MinHeight" Value="88"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button.theme-tile /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style Selector="Button.theme-tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrongBrush}"/>
+        </Style>
+        <Style Selector="Button.theme-tile.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+        </Style>
+
+        <!-- Accent swatches -->
+        <Style Selector="Button.swatch-item">
+            <Setter Property="Width" Value="126"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style Selector="Button.swatch-item /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style Selector="Button.swatch-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+        </Style>
+        <Style Selector="Button.swatch-item.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+        </Style>
+        <Style Selector="Button.swatch-item.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <!-- Language / option toggles -->
+        <Style Selector="Button.seg-item">
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.seg-item /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+        </Style>
+        <Style Selector="Button.seg-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.seg-item.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <!-- Inline link button (About section) -->
+        <Style Selector="Button.link-btn">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.link-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style Selector="Button.link-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="TextBlock.about-desc">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+    <components:DialogTitleBar Grid.Row="0" Title="{DynamicResource str_settings_title}"/>
+    <Border Grid.Row="1" Classes="settings-card" Margin="12,0,12,12">
+        <Grid ColumnDefinitions="216,*" RowDefinitions="*,Auto">
+            <!-- Left navigation -->
+            <Border Grid.RowSpan="2" Classes="nav-pane">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <StackPanel Spacing="4" Margin="4,0,4,18">
+                        <TextBlock Classes="nav-title" Text="{DynamicResource str_settings_title}"/>
+                        <TextBlock Classes="nav-sub" Text="{DynamicResource str_settings_subtitle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Spacing="4">
+                        <Button Name="NavGeneral" Classes="nav-item active" Tag="general" Click="OnNavClick"
+                                Content="{DynamicResource str_settings_nav_general}"/>
+                        <Button Name="NavAppearance" Classes="nav-item" Tag="appearance" Click="OnNavClick"
+                                Content="{DynamicResource str_settings_nav_appearance}"/>
+                        <Button Name="NavEditor" Classes="nav-item" Tag="editor" Click="OnNavClick"
+                                Content="{DynamicResource str_settings_nav_editor}"/>
+                        <Button Name="NavExport" Classes="nav-item" Tag="export" Click="OnNavClick"
+                                Content="{DynamicResource str_settings_nav_export}"/>
+                        <Button Name="NavIntegration" Classes="nav-item" Tag="integration" Click="OnNavClick"
+                                Content="{DynamicResource str_settings_nav_integration}"/>
+                        <Border Height="1" Background="{DynamicResource ThemeBorderBrush}" Margin="8,8,8,8"/>
+                        <Button Name="NavAbout" Classes="nav-item" Tag="about" Click="OnNavClick"
+                                Content="{DynamicResource str_settings_nav_about}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Spacing="3" Margin="4,0">
+                        <TextBlock Text="OmniQuill" FontFamily="{StaticResource DisplayFontFamily}"
+                                   FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource ThemeForeground}"/>
+                        <TextBlock Text="{DynamicResource str_about_version}" FontSize="11"
+                                   Foreground="{DynamicResource ThemeTertiaryForeground}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Column="1" Padding="0" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="28,22,22,14">
+                    <!-- General -->
+                    <StackPanel Name="SectionGeneral" Spacing="16">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="sec-title" Text="{DynamicResource str_settings_general_title}"/>
+                            <TextBlock Classes="sec-desc" Text="{DynamicResource str_settings_general_desc}"/>
+                        </StackPanel>
+                        <Border Classes="panel">
+                            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{DynamicResource str_settings_language}" FontSize="12.5" FontWeight="Medium"
+                                               Foreground="{DynamicResource ThemeForeground}"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="{DynamicResource ThemeSurfaceRaised}"
+                                        BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
+                                        CornerRadius="9" Padding="2">
+                                    <StackPanel Orientation="Horizontal" Spacing="2">
+                                        <Button Classes="seg-item" Classes.active="{Binding IsChineseLanguage}"
+                                                Command="{Binding SetLanguageCommand}" CommandParameter="zh-CN"
+                                                Content="{DynamicResource str_settings_language_zh}"/>
+                                        <Button Classes="seg-item" Classes.active="{Binding IsEnglishLanguage}"
+                                                Command="{Binding SetLanguageCommand}" CommandParameter="en-US"
+                                                Content="{DynamicResource str_settings_language_en}"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Appearance -->
+                    <StackPanel Name="SectionAppearance" Spacing="18" IsVisible="False">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="sec-title" Text="{DynamicResource str_settings_appearance_title}"/>
+                            <TextBlock Classes="sec-desc" Text="{DynamicResource str_settings_appearance_desc}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="group-label" Text="{DynamicResource str_settings_theme_mode}"/>
+                            <Grid ColumnDefinitions="*,10,*,10,*">
+                                <Button Classes="theme-tile" Classes.active="{Binding IsDarkTheme}"
+                                        Command="{Binding SetThemeCommand}" CommandParameter="Dark">
+                                    <StackPanel Spacing="8">
+                                        <Border Height="42" CornerRadius="6" Background="#0B1018" ClipToBounds="True"
+                                                BorderBrush="#233045" BorderThickness="1">
+                                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="9,0">
+                                                <Border Width="20" Height="6" CornerRadius="3" Background="#F0F4FA"/>
+                                                <Border Width="30" Height="6" CornerRadius="3" Background="{DynamicResource ThemeAccentBrush}"/>
+                                                <Border Width="14" Height="6" CornerRadius="3" Background="#33435C"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Text="{DynamicResource str_theme_dark}" FontSize="12" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeForeground}" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Column="2" Classes="theme-tile" Classes.active="{Binding IsLightTheme}"
+                                        Command="{Binding SetThemeCommand}" CommandParameter="Light">
+                                    <StackPanel Spacing="8">
+                                        <Border Height="42" CornerRadius="6" Background="#F3F6FB" ClipToBounds="True"
+                                                BorderBrush="#E1E8F2" BorderThickness="1">
+                                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="9,0">
+                                                <Border Width="20" Height="6" CornerRadius="3" Background="#101828"/>
+                                                <Border Width="30" Height="6" CornerRadius="3" Background="{DynamicResource ThemeAccentBrush}"/>
+                                                <Border Width="14" Height="6" CornerRadius="3" Background="#C6D2E3"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Text="{DynamicResource str_theme_light}" FontSize="12" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeForeground}" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Column="4" Classes="theme-tile" Classes.active="{Binding IsGrayTheme}"
+                                        Command="{Binding SetThemeCommand}" CommandParameter="Gray">
+                                    <StackPanel Spacing="8">
+                                        <Border Height="42" CornerRadius="6" Background="#12151C" ClipToBounds="True"
+                                                BorderBrush="#2A3242" BorderThickness="1">
+                                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="9,0">
+                                                <Border Width="20" Height="6" CornerRadius="3" Background="#E8EDF6"/>
+                                                <Border Width="30" Height="6" CornerRadius="3" Background="{DynamicResource ThemeAccentBrush}"/>
+                                                <Border Width="14" Height="6" CornerRadius="3" Background="#3C475C"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Text="{DynamicResource str_theme_gray}" FontSize="12" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeForeground}" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <StackPanel Spacing="3">
+                                <TextBlock Classes="group-label" Text="{DynamicResource str_settings_accent}"/>
+                                <TextBlock Classes="sec-desc" FontSize="12" Text="{DynamicResource str_settings_accent_desc}"/>
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{Binding AccentOptions}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="vm:AccentOptionViewModel">
+                                        <Button Classes="swatch-item" Margin="0,0,8,8"
+                                                Classes.active="{Binding IsSelected}"
+                                                Command="{Binding $parent[Window].DataContext.SelectAccentCommand}"
+                                                CommandParameter="{Binding}"
+                                                ToolTip.Tip="{Binding Name}">
+                                            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                                                <Border Width="18" Height="18" CornerRadius="9" Background="{Binding Swatch}"
+                                                        BorderBrush="#33FFFFFF" BorderThickness="1"/>
+                                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource ThemeForeground}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="group-label" Text="{DynamicResource str_settings_preview}"/>
+                            <Border Classes="panel">
+                                <StackPanel Spacing="12">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Classes="primary" Content="{DynamicResource str_settings_preview_primary}"/>
+                                        <Button Classes="accent-outline" Content="{DynamicResource str_settings_preview_accent}"/>
+                                        <Button Classes="tonal" Content="{DynamicResource str_settings_preview_secondary}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <CheckBox IsChecked="True" Content="{DynamicResource str_settings_preview_checked}"/>
+                                        <TextBlock Text="{DynamicResource str_settings_preview_text}" FontSize="12"
+                                                   Foreground="{DynamicResource ThemeSecondaryForeground}"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Editor -->
+                    <StackPanel Name="SectionEditor" Spacing="16" IsVisible="False">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="sec-title" Text="{DynamicResource str_settings_editor_title}"/>
+                            <TextBlock Classes="sec-desc" Text="{DynamicResource str_settings_editor_desc}"/>
+                        </StackPanel>
+                        <Border Classes="panel">
+                            <StackPanel Spacing="16">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{DynamicResource str_settings_editor_font}" FontSize="12.5" FontWeight="Medium"
+                                               Foreground="{DynamicResource ThemeForeground}"/>
+                                    <ComboBox ItemsSource="{Binding EditorFontOptions}" SelectedItem="{Binding EditorFont}"
+                                              HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{DynamicResource str_settings_editor_size}" FontSize="12.5" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeForeground}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding FontSize, StringFormat='{}{0:F0}px'}"
+                                                   FontSize="12" FontWeight="Medium" Foreground="{DynamicResource ThemeAccentBrush}"/>
+                                    </Grid>
+                                    <Slider Minimum="12" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True"
+                                            Value="{Binding FontSize}"/>
+                                    <TextBlock Classes="sec-desc" FontSize="11.5" Text="{DynamicResource str_settings_editor_note}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Export -->
+                    <StackPanel Name="SectionExport" Spacing="16" IsVisible="False">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="sec-title" Text="{DynamicResource str_settings_export_title}"/>
+                            <TextBlock Classes="sec-desc" Text="{DynamicResource str_settings_export_desc}"/>
+                        </StackPanel>
+                        <Border Classes="panel">
+                            <StackPanel Spacing="16">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{DynamicResource str_sidebar_page_size}" FontSize="12.5" FontWeight="Medium"
+                                               Foreground="{DynamicResource ThemeForeground}"/>
+                                    <ComboBox ItemsSource="{Binding PageSizeOptions}" SelectedItem="{Binding PageSize}"
+                                              HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{DynamicResource str_sidebar_font}" FontSize="12.5" FontWeight="Medium"
+                                               Foreground="{DynamicResource ThemeForeground}"/>
+                                    <ComboBox ItemsSource="{Binding FontOptions}" SelectedItem="{Binding ExportFont}"
+                                              HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{DynamicResource str_sidebar_margin}" FontSize="12.5" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeForeground}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding PageMargin, StringFormat='{}{0:F0} mm'}"
+                                                   FontSize="12" FontWeight="Medium" Foreground="{DynamicResource ThemeAccentBrush}"/>
+                                    </Grid>
+                                    <Slider Minimum="5" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True"
+                                            Value="{Binding PageMargin}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Integrations -->
+                    <StackPanel Name="SectionIntegration" Spacing="16" IsVisible="False">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="sec-title" Text="{DynamicResource str_settings_integration_title}"/>
+                            <TextBlock Classes="sec-desc" Text="{DynamicResource str_settings_integration_desc}"/>
+                        </StackPanel>
+                        <Border Classes="panel">
+                            <StackPanel Spacing="10">
+                                <TextBlock Classes="group-label" Text="{DynamicResource str_settings_resume_dir}"/>
+                                <TextBox Text="{Binding Resume.DataDirText, Mode=OneWay}" IsReadOnly="True"
+                                         FontFamily="{StaticResource MonoFontFamily}" FontSize="11.5"
+                                         TextWrapping="Wrap" MinHeight="34"/>
+                                <Button Classes="tonal" HorizontalAlignment="Left" Height="34" MinHeight="34"
+                                        Padding="16,0" Click="OnOpenDataFolderClick"
+                                        Content="{DynamicResource str_settings_open_folder}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="panel">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{DynamicResource str_settings_mcp_title}" FontSize="12.5" FontWeight="Medium"
+                                           Foreground="{DynamicResource ThemeForeground}"/>
+                                <TextBlock Classes="sec-desc" FontSize="12" Text="{DynamicResource str_settings_mcp_desc}"/>
+                                <Button Classes="accent-outline" HorizontalAlignment="Left" Height="34" MinHeight="34" Padding="16,0"
+                                        Click="OnOpenMcpClick" Content="{DynamicResource str_settings_mcp_open}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- About -->
+                    <StackPanel Name="SectionAbout" Spacing="18" IsVisible="False">
+                        <TextBlock Classes="sec-title" Text="{DynamicResource str_settings_about_title}"/>
+
+                        <Border Classes="panel">
+                            <StackPanel Spacing="16">
+                                <StackPanel Orientation="Horizontal" Spacing="14">
+                                    <Border Width="54" Height="54" CornerRadius="14"
+                                            Background="{DynamicResource ThemeAccentSoftBrush}"
+                                            BorderBrush="{DynamicResource ThemeAccentBrush}" BorderThickness="1">
+                                        <Path Data="M382.82 77.88C382.82 77.88 285.93 73.18 209.58 177.81C150.99 258.09 129.18 331.52 129.18 331.52L153.78 318.83C172.05 287.13 181.56 274.07 199.44 255.42C231.52 264.81 265 263.67 294.05 230.06C268.68 222.96 248.39 224.61 218.46 227.65C252.07 204.7 275.02 199.62 306.73 204.7L319.41 179.33C296.58 175.02 281.36 174.64 258.79 179.84C283.77 162.21 301.15 152.32 332.09 153.97L347.44 129.49C327.65 128.1 315.73 130.25 293.03 135.83C313.45 117.32 332.09 108.95 359.23 107.3C359.23 107.3 372.55 83.33 382.82 77.88Z"
+                                              Fill="{DynamicResource ThemeAccentBrush}" Stretch="Uniform"
+                                              Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Spacing="3" VerticalAlignment="Center">
+                                        <TextBlock Text="OmniQuill" FontFamily="{StaticResource DisplayFontFamily}"
+                                                   FontSize="20" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeForeground}"/>
+                                        <TextBlock Text="{DynamicResource str_about_version}" FontSize="11.5"
+                                                   FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccentBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <TextBlock Classes="about-desc" Text="{DynamicResource str_about_desc}" MaxWidth="520" HorizontalAlignment="Left"/>
+
+                                <Border Height="1" Background="{DynamicResource ThemeBorderBrush}"/>
+
+                                <Grid ColumnDefinitions="132,*" RowDefinitions="Auto,Auto,Auto">
+                                    <TextBlock Grid.Row="0" Classes="group-label" VerticalAlignment="Center" Margin="0,0,0,14"
+                                               Text="{DynamicResource str_settings_about_author}"/>
+                                    <Button Grid.Row="0" Grid.Column="1" Classes="link-btn" Click="OnOpenAuthorClick"
+                                            VerticalAlignment="Center" Margin="0,0,0,14"
+                                            ToolTip.Tip="https://github.com/xianshi3">
+                                        <TextBlock Text="{DynamicResource str_settings_about_author_value}"
+                                                   FontSize="12.5" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeForeground}"/>
+                                    </Button>
+
+                                    <TextBlock Grid.Row="1" Classes="group-label" VerticalAlignment="Center" Margin="0,0,0,14"
+                                               Text="{DynamicResource str_settings_about_repo}"/>
+                                    <Button Grid.Row="1" Grid.Column="1" Classes="link-btn" Click="OnOpenRepositoryClick"
+                                            VerticalAlignment="Center" Margin="0,0,0,14"
+                                            ToolTip.Tip="https://github.com/xianshi3/omni-quill">
+                                        <TextBlock Text="https://github.com/xianshi3/omni-quill"
+                                                   FontSize="12.5" FontWeight="Medium"
+                                                   Foreground="{DynamicResource ThemeAccentBrush}"
+                                                   TextDecorations="Underline"/>
+                                    </Button>
+
+                                    <TextBlock Grid.Row="2" Classes="group-label" VerticalAlignment="Center"
+                                               Text="{DynamicResource str_settings_about_license}"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"
+                                               Text="{DynamicResource str_settings_about_license_value}"
+                                               FontSize="12.5" FontWeight="Medium"
+                                               Foreground="{DynamicResource ThemeForeground}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Classes="primary" Height="34" MinHeight="34" Padding="16,0"
+                                    Click="OnOpenRepositoryClick"
+                                    Content="{DynamicResource str_settings_about_open_repo}"/>
+                            <Button Classes="tonal" Height="34" MinHeight="34" Padding="16,0"
+                                    Click="OnOpenAuthorClick"
+                                    Content="{DynamicResource str_settings_about_open_author}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="1" Grid.Column="1" BorderBrush="{DynamicResource ThemeBorderBrush}"
+                    BorderThickness="0,1,0,0" Padding="28,12,22,12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Classes="sec-desc" FontSize="11.5" VerticalAlignment="Center"
+                               Text="{DynamicResource str_settings_footer_hint}"/>
+                    <Button Grid.Column="1" Classes="primary" Click="OnCloseClick" Height="34" MinHeight="34"
+                            Padding="22,0" Content="{DynamicResource str_settings_close}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+    </Grid>
+</Window>

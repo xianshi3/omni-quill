@@ -1,0 +1,269 @@
+{
+  "id": "omniquill-sample-zh",
+  "title": "测试简历 - 张三",
+  "createdAt": "2026-12-21T00:00:00.000Z",
+  "updatedAt": "2026-12-21T00:00:00.000Z",
+  "templateId": "classic",
+  "basic": {
+    "birthDate": "1998-05",
+    "name": "张三",
+    "title": "高级前端工程师",
+    "email": "zhangsan@example.com",
+    "phone": "13800138000",
+    "location": "上海",
+    "icons": {
+      "email": "Mail",
+      "phone": "Phone",
+      "birthDate": "CalendarRange",
+      "employementStatus": "Briefcase",
+      "location": "MapPin"
+    },
+    "employementStatus": "离职",
+    "photo": "data:image/png;base64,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",
+    "photoConfig": {
+      "width": 90,
+      "height": 120,
+      "aspectRatio": "1:1",
+      "borderRadius": "medium",
+      "customBorderRadius": 0,
+      "visible": true
+    },
+    "fieldOrder": [
+      {
+        "id": "1",
+        "key": "name",
+        "label": "姓名",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "id": "2",
+        "key": "title",
+        "label": "职位",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "id": "3",
+        "key": "employementStatus",
+        "label": "状态",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "id": "4",
+        "key": "birthDate",
+        "label": "生日",
+        "type": "date",
+        "visible": true
+      },
+      {
+        "id": "5",
+        "key": "email",
+        "label": "邮箱",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "id": "6",
+        "key": "phone",
+        "label": "电话",
+        "type": "text",
+        "visible": true
+      },
+      {
+        "id": "7",
+        "key": "location",
+        "label": "所在地",
+        "type": "text",
+        "visible": true
+      }
+    ],
+    "customFields": [
+      {
+        "id": "cf-52bd333a",
+        "label": "个人网站",
+        "value": "https://zhangsan.dev",
+        "icon": "Globe",
+        "visible": true,
+        "custom": true
+      },
+      {
+        "id": "cf-6d5e0b0a",
+        "label": "GitHub",
+        "value": "github.com/zhangsan",
+        "icon": "Github",
+        "visible": true,
+        "custom": true
+      }
+    ],
+    "githubKey": "",
+    "githubUseName": "",
+    "githubContributionsVisible": false,
+    "layout": "left"
+  },
+  "education": [
+    {
+      "id": "edu-01de247c",
+      "school": "复旦大学",
+      "major": "计算机科学与技术",
+      "degree": "本科",
+      "startDate": "2016-09",
+      "endDate": "2020-06",
+      "gpa": "3.8/4.0",
+      "description": "<ul><li>主修课程：数据结构、操作系统、计算机网络、软件工程</li><li>连续三年获得一等奖学金，专业排名前 5%</li></ul>",
+      "visible": true,
+      "logo": ""
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-819a05da",
+      "company": "字节跳动",
+      "position": "高级前端工程师",
+      "date": "2022.07 - 2025.12",
+      "details": "<ul><li>负责抖音创作者平台核心功能开发，服务百万级创作者</li><li>优化工程化配置，将构建时间从 8 分钟降到 2 分钟</li><li>设计并落地组件库，代码复用率提升至 70%</li><li>主导首屏性能优化，加载时间降低 50% 并接入 APM 监控</li></ul>",
+      "visible": true,
+      "logo": ""
+    },
+    {
+      "id": "exp-29fa5753",
+      "company": "美团",
+      "position": "前端工程师",
+      "date": "2020.07 - 2022.06",
+      "details": "<ul><li>参与外卖商家后台改版，支撑日均百万级订单处理</li><li>推动核心模块 TypeScript 迁移，线上类型相关缺陷下降 60%</li></ul>",
+      "visible": true,
+      "logo": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj-efbcca8f",
+      "name": "创作者数据中台",
+      "role": "前端负责人",
+      "date": "2023.06 - 2024.12",
+      "description": "<ul><li>基于 React + TypeScript 的数据分析与内容管理平台，服务百万级创作者</li><li>采用虚拟滚动与分片渲染，大数据表格首屏时间降低 50%</li></ul>",
+      "visible": true,
+      "link": "https://github.com/zhangsan/creator-dashboard",
+      "linkLabel": "github.com/zhangsan/creator-dashboard"
+    },
+    {
+      "id": "prj-e3d72c4b",
+      "name": "Aurora UI 组件库",
+      "role": "核心开发",
+      "date": "2022.01 - 2022.10",
+      "description": "<ul><li>覆盖 40+ 业务组件，支持主题定制与暗色模式</li><li>通过单元测试与视觉回归保障质量，周下载量 2k+</li></ul>",
+      "visible": true,
+      "link": "https://github.com/zhangsan/aurora-ui",
+      "linkLabel": "github.com/zhangsan/aurora-ui"
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub-c6196994",
+      "title": "基于 Web Worker 的大数据表格渲染优化",
+      "authors": "张三, 李四",
+      "highlightedAuthor": "张三",
+      "venue": "前端技术大会",
+      "date": "2024",
+      "status": "published",
+      "link": "https://example.com/paper",
+      "description": "<ul><li>提出分片渲染与虚拟滚动结合的优化方案</li></ul>",
+      "visible": true
+    }
+  ],
+  "certificates": [],
+  "customData": {
+    "custom-awards": [
+      {
+        "id": "aw-fc5ee3b3",
+        "title": "年度优秀员工",
+        "subtitle": "字节跳动",
+        "dateRange": "2024",
+        "description": "",
+        "visible": true
+      },
+      {
+        "id": "aw-0c6a386c",
+        "title": "技术创新奖",
+        "subtitle": "美团",
+        "dateRange": "2021",
+        "description": "",
+        "visible": true
+      }
+    ]
+  },
+  "skillContent": "<div class=\"skill-content\"><ul><li>前端框架：熟悉 React、Vue 3、Next.js，理解 SSR 与微前端架构</li><li>开发语言：TypeScript / JavaScript (ES6+)、HTML5、CSS3、Node.js</li><li>工程化：Vite、Webpack、Rollup、ESLint、单元测试与性能监控</li><li>其他：Git、Docker、CI/CD，具备良好的跨团队协作与技术分享能力</li></ul></div>",
+  "selfEvaluationContent": "<ul><li>5 年前端开发经验，重视工程质量与用户体验，习惯用数据驱动优化。</li><li>有大型项目技术选型与团队协作经验，乐于沉淀组件库和最佳实践。</li></ul>",
+  "activeSection": "basic",
+  "menuSections": [
+    {
+      "id": "basic",
+      "title": "基本信息",
+      "icon": "👤",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "skills",
+      "title": "专业技能",
+      "icon": "⚡",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "experience",
+      "title": "工作经验",
+      "icon": "💼",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "projects",
+      "title": "项目经历",
+      "icon": "🚀",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "education",
+      "title": "教育经历",
+      "icon": "🎓",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "publications",
+      "title": "发表成果",
+      "icon": "📄",
+      "enabled": true,
+      "order": 5
+    },
+    {
+      "id": "custom-awards",
+      "title": "获奖经历",
+      "icon": "📌",
+      "enabled": true,
+      "order": 6
+    },
+    {
+      "id": "selfEvaluation",
+      "title": "自我评价",
+      "icon": "💬",
+      "enabled": true,
+      "order": 7
+    }
+  ],
+  "globalSettings": {
+    "themeColor": "#000000",
+    "baseFontSize": 16,
+    "pagePadding": 32,
+    "paragraphSpacing": 12,
+    "lineHeight": 1.5,
+    "sectionSpacing": 16,
+    "headerSize": 18,
+    "subheaderSize": 16,
+    "useIconMode": true,
+    "centerSubtitle": true
+  }
+}
