@@ -24,7 +24,7 @@
                 </MenuItem.ItemTemplate>
             </MenuItem>
             <Separator/>
-            <MenuItem Header="{DynamicResource str_menu_about}" Command="{Binding ShowAboutCommand}"/>
+            <MenuItem Header="{DynamicResource str_menu_settings}" Command="{Binding ShowSettingsCommand}" InputGesture="Ctrl+,"/>
         </MenuItem>
         <MenuItem Header="{DynamicResource str_menu_edit}">
             <MenuItem Header="{DynamicResource str_menu_undo}" Command="{Binding UndoCommand}" InputGesture="Ctrl+Z"/>
@@ -34,6 +34,8 @@
             <MenuItem Header="{DynamicResource str_menu_replace}" Command="{Binding ReplaceCommand}" InputGesture="Ctrl+H"/>
         </MenuItem>
         <MenuItem Header="{DynamicResource str_menu_view}">
+            <MenuItem Header="{DynamicResource str_menu_resume}" Command="{Binding ToggleResumeModeCommand}" InputGesture="Ctrl+Shift+R"/>
+            <Separator/>
             <MenuItem Header="{DynamicResource str_menu_preview}" Command="{Binding TogglePreviewCommand}" InputGesture="Ctrl+P"/>
             <Separator/>
             <MenuItem Header="{DynamicResource str_menu_zoom_in}" Command="{Binding ZoomInCommand}"/>

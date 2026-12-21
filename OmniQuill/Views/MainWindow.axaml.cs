@@ -44,6 +44,9 @@ namespace OmniQuill.Views
         {
             if (_forceClose) return;
 
+            if (DataContext is MainViewModel closingVm)
+                closingVm.Resume.FlushPendingSave();
+
             if (DataContext is MainViewModel vm && vm.HasUnsavedChanges)
             {
                 e.Cancel = true;
@@ -80,6 +83,13 @@ namespace OmniQuill.Views
                         _ = vm.SwitchThemeCommand.Execute().Subscribe();
                         e.Handled = true;
                         break;
+                    case Key.R:
+                        if (shift)
+                        {
+                            _ = vm.ToggleResumeModeCommand.Execute().Subscribe();
+                            e.Handled = true;
+                        }
+                        break;
                     case Key.B:
                         _ = vm.InsertBoldCommand.Execute().Subscribe();
                         e.Handled = true;
@@ -101,6 +111,10 @@ namespace OmniQuill.Views
                         break;
                     case Key.D0:
                         _ = vm.ZoomResetCommand.Execute().Subscribe();
+                        e.Handled = true;
+                        break;
+                    case Key.OemComma:
+                        _ = vm.ShowSettingsCommand.Execute().Subscribe();
                         e.Handled = true;
                         break;
                 }

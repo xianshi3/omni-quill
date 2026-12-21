@@ -7,6 +7,7 @@ using System.Linq;
 using System.Reactive;
 using System.Text;
 using System.Threading.Tasks;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using OmniQuill.Models;
@@ -47,6 +48,7 @@ namespace OmniQuill.ViewModels
         private string _pageSize = "A4";
         private double _pageMargin = 20;
         private string _exportFont = "Segoe UI";
+        private string _editorFont = "Cascadia Code";
 
         private readonly Stack<string> _undoStack = new();
         private readonly Stack<string> _redoStack = new();
@@ -63,6 +65,24 @@ namespace OmniQuill.ViewModels
         private ObservableCollection<PreviewBlock> _previewBlocks = new();
 
         private bool _isPreviewVisible;
+        private bool _isResumeMode;
+
+        /// <summary>View-model for the Resume Studio workspace.</summary>
+        public ResumeViewModel Resume { get; }
+
+        /// <summary>Whether the Resume Studio is currently shown instead of the Markdown editor.</summary>
+        public bool IsResumeMode
+        {
+            get => _isResumeMode;
+            set
+            {
+                this.RaiseAndSetIfChanged(ref _isResumeMode, value);
+                this.RaisePropertyChanged(nameof(ResumeModeLabel));
+            }
+        }
+
+        /// <summary>Localized label for the Resume Studio toolbar button.</summary>
+        public string ResumeModeLabel => _localization.GetString("resume_toolbar_label");
 
         /// <summary>
         /// Dynamic window title showing filename and unsaved indicator.
@@ -149,6 +169,13 @@ namespace OmniQuill.ViewModels
 
         /// <summary>Text for the language toggle button.</summary>
         public string LanguageButtonText => _localization.CurrentLanguage == "zh-CN" ? "English" : "中文";
+        /// <summary>Human-readable localized theme name for the sidebar toggle.</summary>
+        public string ThemeButtonText => _localization.GetString(CurrentTheme switch
+        {
+            "Light" => "theme_light",
+            "Gray" => "theme_gray",
+            _ => "theme_dark",
+        });
         /// <summary>Localized status text shown after a file is loaded.</summary>
         public string LoadFileStatusText => _localization.GetString("file_loaded_status");
         /// <summary>Localized text for load failure messages.</summary>
@@ -160,7 +187,45 @@ namespace OmniQuill.ViewModels
         public double FontSize
         {
             get => _fontSize;
-            set => this.RaiseAndSetIfChanged(ref _fontSize, value);
+            set
+            {
+                var clamped = Math.Clamp(value, 8, 48);
+                if (Math.Abs(_fontSize - clamped) < 0.001) return;
+                this.RaiseAndSetIfChanged(ref _fontSize, clamped);
+                PersistSettings();
+            }
+        }
+
+        /// <summary>Editor font family (Settings → Editor).</summary>
+        public string EditorFont
+        {
+            get => _editorFont;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || _editorFont == value) return;
+                this.RaiseAndSetIfChanged(ref _editorFont, value);
+                this.RaisePropertyChanged(nameof(EditorFontFamily));
+                PersistSettings();
+            }
+        }
+
+        public FontFamily EditorFontFamily => new($"{EditorFont}, Cascadia Code, Consolas, monospace");
+
+        /// <summary>Available editor font choices.</summary>
+        public ObservableCollection<string> EditorFontOptions { get; } = new()
+        {
+            "Cascadia Code", "JetBrains Mono", "Consolas", "Fira Code", "Source Code Pro",
+        };
+
+        private void PersistSettings()
+        {
+            var s = AppSettingsService.Instance.Current;
+            s.EditorFontSize = _fontSize;
+            s.EditorFont = _editorFont;
+            s.PageSize = _pageSize;
+            s.PageMargin = _pageMargin;
+            s.ExportFont = _exportFont;
+            AppSettingsService.Instance.Save();
         }
 
         /// <summary>Zoom level percentage (50-200). Scales font size proportionally.</summary>
@@ -296,22 +361,47 @@ namespace OmniQuill.ViewModels
         public string PageSize
         {
             get => _pageSize;
-            set => this.RaiseAndSetIfChanged(ref _pageSize, value);
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || _pageSize == value) return;
+                this.RaiseAndSetIfChanged(ref _pageSize, value);
+                PersistSettings();
+            }
         }
 
         /// <summary>Page margin in mm for PDF export.</summary>
         public double PageMargin
         {
             get => _pageMargin;
-            set => this.RaiseAndSetIfChanged(ref _pageMargin, value);
+            set
+            {
+                var clamped = Math.Clamp(value, 0, 50);
+                if (Math.Abs(_pageMargin - clamped) < 0.001) return;
+                this.RaiseAndSetIfChanged(ref _pageMargin, clamped);
+                PersistSettings();
+            }
         }
 
         /// <summary>Font name used in the exported PDF.</summary>
         public string ExportFont
         {
             get => _exportFont;
-            set => this.RaiseAndSetIfChanged(ref _exportFont, value);
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || _exportFont == value) return;
+                this.RaiseAndSetIfChanged(ref _exportFont, value);
+                PersistSettings();
+            }
         }
+
+        /// <summary>Accent palette choices for the settings dialog (and appearance section).</summary>
+        public ObservableCollection<AccentOptionViewModel> AccentOptions { get; } = new();
+
+        public bool IsDarkTheme => _themeService.CurrentTheme == "Dark";
+        public bool IsLightTheme => _themeService.CurrentTheme == "Light";
+        public bool IsGrayTheme => _themeService.CurrentTheme == "Gray";
+        public bool IsChineseLanguage => _localization.CurrentLanguage == "zh-CN";
+        public bool IsEnglishLanguage => _localization.CurrentLanguage != "zh-CN";
 
         /// <summary>Available page size options for PDF export.</summary>
         public ObservableCollection<string> PageSizeOptions { get; } = new() { "A4", "Letter", "Legal", "A3", "A5" };
@@ -406,6 +496,20 @@ namespace OmniQuill.ViewModels
         public ReactiveCommand<Unit, Unit> ZoomOutCommand { get; }
         /// <summary>Resets zoom level to 100%.</summary>
         public ReactiveCommand<Unit, Unit> ZoomResetCommand { get; }
+        /// <summary>Toggles the Resume Studio workspace.</summary>
+        public ReactiveCommand<Unit, Unit> ToggleResumeModeCommand { get; }
+        /// <summary>Switches explicitly to the Markdown workspace.</summary>
+        public ReactiveCommand<Unit, Unit> MarkdownWorkspaceCommand { get; }
+        /// <summary>Switches explicitly to the Resume Studio workspace.</summary>
+        public ReactiveCommand<Unit, Unit> ResumeWorkspaceCommand { get; }
+        /// <summary>Selects a specific theme mode (Dark / Light / Gray).</summary>
+        public ReactiveCommand<string?, Unit> SetThemeCommand { get; }
+        /// <summary>Selects an accent colour palette.</summary>
+        public ReactiveCommand<AccentOptionViewModel?, Unit> SelectAccentCommand { get; }
+        /// <summary>Opens the integrated settings dialog.</summary>
+        public ReactiveCommand<Unit, Unit> ShowSettingsCommand { get; }
+        /// <summary>Selects the UI language ("zh-CN" or "en-US").</summary>
+        public ReactiveCommand<string?, Unit> SetLanguageCommand { get; }
 
         /// <summary>
         /// Initializes the MainViewModel with services, timers, commands, and recent files.
@@ -416,6 +520,18 @@ namespace OmniQuill.ViewModels
             _themeService = ThemeService.Instance;
             _converterService = new MarkdownToPdfService();
             _previewService = new MarkdownPreviewService();
+
+            // Restore persisted editor / export preferences.
+            var saved = AppSettingsService.Instance.Current;
+            _fontSize = Math.Clamp(saved.EditorFontSize > 0 ? saved.EditorFontSize : 16, 8, 48);
+            if (!string.IsNullOrWhiteSpace(saved.EditorFont)) _editorFont = saved.EditorFont;
+            if (PageSizeOptions.Contains(saved.PageSize)) _pageSize = saved.PageSize;
+            if (saved.PageMargin > 0) _pageMargin = Math.Clamp(saved.PageMargin, 0, 50);
+            if (!string.IsNullOrWhiteSpace(saved.ExportFont) && FontOptions.Contains(saved.ExportFont)) _exportFont = saved.ExportFont;
+
+            var language = _localization.CurrentLanguage;
+            foreach (var palette in _themeService.AccentPalettes)
+                AccentOptions.Add(new AccentOptionViewModel(palette, language) { IsSelected = palette.Id == _themeService.CurrentAccentId });
 
             // Debounced timer for updating line/word/char statistics
             _statsTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
@@ -501,8 +617,71 @@ namespace OmniQuill.ViewModels
             ZoomInCommand = ReactiveCommand.Create(() => { ZoomLevel = Math.Min(200, ZoomLevel + 10); });
             ZoomOutCommand = ReactiveCommand.Create(() => { ZoomLevel = Math.Max(50, ZoomLevel - 10); });
             ZoomResetCommand = ReactiveCommand.Create(() => { ZoomLevel = 100; });
+            ToggleResumeModeCommand = ReactiveCommand.CreateFromTask(ToggleResumeModeAsync);
+            MarkdownWorkspaceCommand = ReactiveCommand.Create(() =>
+            {
+                if (!IsResumeMode) return;
+                Resume.FlushPendingSave();
+                IsResumeMode = false;
+            });
+            ResumeWorkspaceCommand = ReactiveCommand.Create(() =>
+            {
+                if (IsResumeMode) return;
+                IsResumeMode = true;
+            });
+            SetThemeCommand = ReactiveCommand.Create<string?>(theme =>
+            {
+                if (!string.IsNullOrWhiteSpace(theme)) _themeService.SetTheme(theme);
+            });
+            SelectAccentCommand = ReactiveCommand.Create<AccentOptionViewModel?>(option =>
+            {
+                if (option != null) _themeService.SetAccent(option.Id);
+            });
+            ShowSettingsCommand = ReactiveCommand.CreateFromTask(ShowSettingsAsync);
+            SetLanguageCommand = ReactiveCommand.Create<string?>(lang =>
+            {
+                if (!string.IsNullOrWhiteSpace(lang)) _localization.SetLanguage(lang);
+            });
 
+            Resume = new ResumeViewModel(this);
             LoadRecentFiles();
+        }
+
+        /// <summary>Switches between the Markdown editor and the Resume Studio.</summary>
+        private Task ToggleResumeModeAsync()
+        {
+            if (IsResumeMode)
+            {
+                Resume.FlushPendingSave();
+                IsResumeMode = false;
+            }
+            else
+            {
+                IsResumeMode = true;
+            }
+            return Task.CompletedTask;
+        }
+
+        /// <summary>Loads AI/MCP-synced resume Markdown into the Markdown editor.</summary>
+        internal async Task OpenMarkdownFromResumeAsync(string title, string markdown)
+        {
+            if (HasUnsavedChanges && !string.IsNullOrWhiteSpace(MarkdownText))
+            {
+                var confirmed = await ShowConfirmDialogAsync(_localization.GetString("confirm_new"));
+                if (!confirmed) return;
+            }
+            SelectedFilePath = string.Empty;
+            _lastSavedText = string.Empty;
+            _undoStack.Clear();
+            _redoStack.Clear();
+            MarkdownText = markdown;
+            _redoStack.Clear();
+            HasUnsavedChanges = true;
+            IsResumeMode = false;
+            IsPreviewVisible = true;
+            StatusMessage = $"{_localization.GetString("resume_status_opened_in_editor")} {title}";
+            this.RaisePropertyChanged(nameof(WindowTitle));
+            this.RaisePropertyChanged(nameof(CanUndo));
         }
 
         /// <summary>Opens a file from the recent files list, prompting if there are unsaved changes.</summary>
@@ -826,7 +1005,12 @@ namespace OmniQuill.ViewModels
             Dispatcher.UIThread.Post(() =>
             {
                 this.RaisePropertyChanged(nameof(WindowTitle));
+                this.RaisePropertyChanged(nameof(ResumeModeLabel));
                 this.RaisePropertyChanged(nameof(LanguageButtonText));
+                this.RaisePropertyChanged(nameof(ThemeButtonText));
+                foreach (var option in AccentOptions) option.RefreshName(_localization.CurrentLanguage);
+                this.RaisePropertyChanged(nameof(IsChineseLanguage));
+                this.RaisePropertyChanged(nameof(IsEnglishLanguage));
                 this.RaisePropertyChanged(nameof(LoadFileStatusText));
                 this.RaisePropertyChanged(nameof(LoadFailedText));
                 this.RaisePropertyChanged(nameof(FileTabText));
@@ -844,7 +1028,26 @@ namespace OmniQuill.ViewModels
             Dispatcher.UIThread.Post(() =>
             {
                 CurrentTheme = _themeService.CurrentTheme;
+                this.RaisePropertyChanged(nameof(ThemeButtonText));
+                this.RaisePropertyChanged(nameof(IsDarkTheme));
+                this.RaisePropertyChanged(nameof(IsLightTheme));
+                this.RaisePropertyChanged(nameof(IsGrayTheme));
+                foreach (var option in AccentOptions)
+                    option.IsSelected = option.Id == _themeService.CurrentAccentId;
             });
+        }
+
+        /// <summary>Opens the integrated settings window (appearance, editor, export, integrations and about).</summary>
+        private Task ShowSettingsAsync() => ShowSettingsAsync("general");
+
+        private async Task ShowSettingsAsync(string section)
+        {
+            var window = new Views.SettingsWindow { DataContext = this };
+            window.SelectSection(section);
+            if (WindowService.MainWindow != null)
+                await window.ShowDialog(WindowService.MainWindow);
+            else
+                window.Show();
         }
 
         /// <summary>Prompts for a save location and converts markdown to PDF using the selected service.</summary>
@@ -961,18 +1164,7 @@ blockquote {{ border-left: 4px solid #ddd; margin: 0; padding: 0 16px; color: #6
         }
 
         /// <summary>Opens the About dialog showing application information.</summary>
-        private async Task ShowAboutAsync()
-        {
-            var dialog = new Views.AboutWindow();
-            if (WindowService.MainWindow != null)
-            {
-                await dialog.ShowDialog(WindowService.MainWindow);
-            }
-            else
-            {
-                dialog.Show();
-            }
-        }
+        private Task ShowAboutAsync() => ShowSettingsAsync("about");
 
         /// <summary>Adds a file path to the top of the recent files list, limited to 10 entries.</summary>
         private void AddRecentFile(string path)

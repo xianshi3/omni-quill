@@ -1,30 +1,49 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="clr-namespace:OmniQuill.Views.Components"
         x:Class="OmniQuill.Views.ConfirmDialog"
+        Icon="/Assets/omniquill.ico"
         Title="Confirm"
-        Width="400" Height="180"
-        WindowStartupLocation="CenterOwner"
+        Width="430" Height="222"
+        SystemDecorations="None"
         CanResize="False"
-        Background="{DynamicResource ThemeBackground}">
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource ThemeBackground}"
+        FontFamily="{StaticResource AppFontFamily}">
     <Window.Styles>
         <Style Selector="Border.dialog-card">
-            <Setter Property="CornerRadius" Value="0"/>
-            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="26,20,26,24"/>
+            <Setter Property="Margin" Value="12,0,12,12"/>
         </Style>
         <Style Selector="TextBlock.dialog-text">
             <Setter Property="FontSize" Value="14"/>
+            <Setter Property="LineHeight" Value="22"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Margin" Value="0,0,0,24"/>
+        </Style>
+        <Style Selector="Button.dialog-btn">
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="12.5"/>
         </Style>
     </Window.Styles>
-    <Border Classes="dialog-card" VerticalAlignment="Center">
-        <StackPanel>
-            <TextBlock Classes="dialog-text" x:Name="MessageText"/>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                    <Button Content="Yes" x:Name="YesButton" Click="OnYesClick" Padding="20,8" IsDefault="True"/>
-                    <Button Content="No" x:Name="NoButton" Click="OnNoClick" Padding="20,8" IsCancel="True"/>
+    <Grid RowDefinitions="Auto,*">
+        <components:DialogTitleBar Grid.Row="0" Title="{DynamicResource str_dialog_confirm_title}"/>
+        <Border Grid.Row="1" Classes="dialog-card" VerticalAlignment="Stretch">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Classes="dialog-text" x:Name="MessageText"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                    <Button Content="No" x:Name="NoButton" Classes="tonal dialog-btn" Click="OnNoClick" IsCancel="True"/>
+                    <Button Content="Yes" x:Name="YesButton" Classes="primary dialog-btn" Click="OnYesClick" IsDefault="True"/>
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
-    </Border>
+        </Border>
+    </Grid>
 </Window>

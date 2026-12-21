@@ -4,241 +4,367 @@
              x:Class="OmniQuill.Views.Components.ToolBarComponent"
              x:DataType="vm:MainViewModel">
     <UserControl.Styles>
-        <Style Selector="Border#ToolbarBorder">
+        <!-- Workspace segmented switch -->
+        <Style Selector="Border.mode-switch">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
-            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Padding" Value="2"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.mode-tab">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.mode-tab /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+        </Style>
+        <Style Selector="Button.mode-tab:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.mode-tab.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.mode-tab.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
         </Style>
 
+        <!-- Icon-only ghost buttons -->
+        <Style Selector="Button.tool-btn">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.tool-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+        </Style>
+        <Style Selector="Button.tool-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.tool-btn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.tool-btn:disabled">
+            <Setter Property="Opacity" Value="0.38"/>
+        </Style>
+
+        <!-- Icon + label ghost buttons -->
+        <Style Selector="Button.tool-label-btn">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="CornerRadius" Value="7"/>
+        </Style>
+        <Style Selector="Button.tool-label-btn TextBlock.label">
+            <Setter Property="Margin" Value="7,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Icons -->
+        <Style Selector="Path.icon">
+            <Setter Property="StrokeThickness" Value="1.45"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="15"/>
+            <Setter Property="Height" Value="15"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="UseLayoutRounding" Value="True"/>
+        </Style>
+        <Style Selector="Path.icon-sm">
+            <Setter Property="Width" Value="13"/>
+            <Setter Property="Height" Value="13"/>
+        </Style>
+        <Style Selector="Button.ghost Path.icon, Button.tool-btn Path.icon, Button.mode-tab Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeSecondaryForeground}"/>
+        </Style>
+        <Style Selector="Button.ghost:pointerover Path.icon, Button.tool-btn:pointerover Path.icon, Button.mode-tab:pointerover Path.icon, Button.mode-tab.active Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.primary Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemePrimaryButtonForeground}"/>
+        </Style>
+        <Style Selector="Button.tonal Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
+        <Style Selector="Button.accent-outline Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeAccentBrush}"/>
+        </Style>
+
+        <!-- Export buttons -->
+        <Style Selector="Button.export-btn">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Button.export-btn TextBlock.label">
+            <Setter Property="Margin" Value="7,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Separators -->
         <Style Selector="Border.toolbar-sep">
             <Setter Property="Width" Value="1"/>
+            <Setter Property="Height" Value="18"/>
             <Setter Property="Background" Value="{DynamicResource ThemeBorderBrush}"/>
-            <Setter Property="Margin" Value="6,4"/>
-            <Setter Property="Opacity" Value="0.6"/>
-        </Style>
-
-        <Style Selector="Button.toolbar-btn">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Width" Value="32"/>
-            <Setter Property="Height" Value="32"/>
-        </Style>
-        <Style Selector="Button.toolbar-btn:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-        </Style>
-
-        <Style Selector="Button.export-btn">
-            <Setter Property="Background" Value="{DynamicResource ThemeSuccessAccent}"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Padding" Value="14,6"/>
-            <Setter Property="CornerRadius" Value="6"/>
-        </Style>
-        <Style Selector="Button.export-btn:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeSuccessAccentHover}"/>
-        </Style>
-
-        <Style Selector="Button.export-html-btn">
-            <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Padding" Value="14,6"/>
-            <Setter Property="CornerRadius" Value="6"/>
-        </Style>
-        <Style Selector="Button.export-html-btn:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeAccentHoverBrush}"/>
-        </Style>
-
-        <Style Selector="Path.toolbar-icon">
-            <Setter Property="Stroke" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="StrokeThickness" Value="1.5"/>
-            <Setter Property="Stretch" Value="Uniform"/>
-            <Setter Property="Width" Value="16"/>
-            <Setter Property="Height" Value="16"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="8,0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="UseLayoutRounding" Value="True"/>
-        </Style>
-        <Style Selector="Button.toolbar-btn:pointerover Path.toolbar-icon">
-            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
         </Style>
 
-        <Style Selector="Button.export-btn Path.toolbar-icon">
-            <Setter Property="Stroke" Value="White"/>
-        </Style>
-        <Style Selector="Button.export-html-btn Path.toolbar-icon">
-            <Setter Property="Stroke" Value="White"/>
-        </Style>
-
-        <Style Selector="TextBlock.export-label">
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Margin" Value="6,0,0,0"/>
-        </Style>
-
-        <Style Selector="Button.sidebar-toggle">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Width" Value="32"/>
-            <Setter Property="Height" Value="32"/>
-        </Style>
-        <Style Selector="Button.sidebar-toggle:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-        </Style>
-        <Style Selector="Button.sidebar-toggle Path.toggle-icon">
-            <Setter Property="Stroke" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="StrokeThickness" Value="1.5"/>
-            <Setter Property="Stretch" Value="Uniform"/>
-            <Setter Property="Width" Value="16"/>
-            <Setter Property="Height" Value="16"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
+        <!-- Zoom stepper -->
+        <Style Selector="Border.zoom-group">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="2"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="UseLayoutRounding" Value="True"/>
         </Style>
-        <Style Selector="Button.sidebar-toggle:pointerover Path.toggle-icon">
-            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
-        </Style>
-
-        <Style Selector="Button.preview-btn">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Width" Value="32"/>
-            <Setter Property="Height" Value="32"/>
-        </Style>
-        <Style Selector="Button.preview-btn:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-        </Style>
-        <Style Selector="Button.preview-btn:pressed">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
-        </Style>
-
         <Style Selector="Button.zoom-btn">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="MinHeight" Value="26"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.zoom-btn /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="Padding" Value="4,6"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="Width" Value="24"/>
-            <Setter Property="Height" Value="24"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="6"/>
         </Style>
-        <Style Selector="Button.zoom-btn:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonBackground}"/>
+        <Style Selector="Button.zoom-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
         </Style>
-
+        <Style Selector="Button.zoom-btn Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeSecondaryForeground}"/>
+        </Style>
+        <Style Selector="Button.zoom-btn:pointerover Path.icon">
+            <Setter Property="Stroke" Value="{DynamicResource ThemeForeground}"/>
+        </Style>
         <Style Selector="TextBlock.zoom-label">
-            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="2,0"/>
-            <Setter Property="MinWidth" Value="28"/>
+            <Setter Property="MinWidth" Value="36"/>
             <Setter Property="TextAlignment" Value="Center"/>
         </Style>
     </UserControl.Styles>
 
-    <Border Name="ToolbarBorder">
-        <StackPanel Orientation="Horizontal" Spacing="2">
-            <Button Classes="toolbar-btn" Command="{Binding NewFileCommand}" ToolTip.Tip="{DynamicResource str_tip_new}">
-                <Path Classes="toolbar-icon" Data="M 2,1 H 10 L 14,5 V 13 C 14,13.5 13.5,14 13,14 H 2 C 1.5,14 1,13.5 1,13 V 2 C 1,1.5 1.5,1 2,1 Z M 10,1 V 5 H 14" />
-            </Button>
-            <Button Classes="toolbar-btn" Command="{Binding OpenFileCommand}" ToolTip.Tip="{DynamicResource str_tip_open}">
-                <Path Classes="toolbar-icon" Data="M 1,3 C 1,2 2,1 3,1 H 6 L 8,3 H 13 C 14,3 15,4 15,5 V 13 C 15,14 14,15 13,15 H 3 C 2,15 1,14 1,13 Z" />
-            </Button>
-            <Button Classes="toolbar-btn" Command="{Binding SaveFileCommand}" ToolTip.Tip="{DynamicResource str_tip_save}">
-                <Path Classes="toolbar-icon" Data="M 14,5 L 11,2 H 2 C 1.5,2 1,2.5 1,3 V 13 C 1,13.5 1.5,14 2,14 H 14 C 14.5,14 15,13.5 15,13 V 6 C 15,5.5 14.5,5 14,5 Z M 8,11 C 6.5,11 5,9.5 5,8 C 5,6.5 6.5,5 8,5 C 9.5,5 11,6.5 11,8 C 11,9.5 9.5,11 8,11 Z" />
-            </Button>
-
-            <Border Classes="toolbar-sep" />
-
-            <Button Classes="toolbar-btn" Command="{Binding UndoCommand}" ToolTip.Tip="{DynamicResource str_tip_undo}">
-                <Path Classes="toolbar-icon" Data="M 6,3 L 2,7 L 6,11 M 2,7 H 10 C 12,7 14,9 14,12 V 13" />
-            </Button>
-            <Button Classes="toolbar-btn" Command="{Binding RedoCommand}" ToolTip.Tip="{DynamicResource str_tip_redo}">
-                <Path Classes="toolbar-icon" Data="M 10,3 L 14,7 L 10,11 M 14,7 H 6 C 4,7 2,9 2,12 V 13" />
-            </Button>
-
-            <Border Classes="toolbar-sep" />
-
-            <Button Classes="toolbar-btn" Command="{Binding FindCommand}" ToolTip.Tip="{DynamicResource str_tip_find}">
-                <Path Classes="toolbar-icon" Data="M 10.5,10.5 L 14,14 M 6,11 C 3,11 1,9 1,6 C 1,3 3,1 6,1 C 9,1 11,3 11,6 C 11,9 9,11 6,11 Z" />
-            </Button>
-
-            <Border Classes="toolbar-sep" />
-
-            <Button Classes="export-btn" Command="{Binding ConvertToPdfCommand}" ToolTip.Tip="{DynamicResource str_tip_export_pdf}">
-                <StackPanel Orientation="Horizontal" Spacing="0">
-                    <Path Classes="toolbar-icon" Data="M 2,1 H 10 L 14,5 V 14 C 14,14.5 13.5,15 13,15 H 2 C 1.5,15 1,14.5 1,14 V 2 C 1,1.5 1.5,1 2,1 Z M 10,1 V 5 H 14 M 5,8 H 11 M 5,11 H 9" />
-                    <TextBlock Classes="export-label" Text="PDF"/>
+    <Border Background="{DynamicResource ThemeBackground}"
+            BorderBrush="{DynamicResource ThemeBorderBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="16,9">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <!-- Workspace switch -->
+            <Border Grid.Column="0" Classes="mode-switch">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="mode-tab" Classes.active="{Binding !IsResumeMode}"
+                            Command="{Binding MarkdownWorkspaceCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm"
+                                  Data="M 3,1.8 H 9.4 L 13,5.4 V 14.2 H 3 Z M 9.4,1.8 V 5.4 H 13 M 5.6,8.4 H 10.4 M 5.6,11 H 8.6"/>
+                            <TextBlock Classes="label" Margin="7,0,0,0" VerticalAlignment="Center"
+                                       Text="{DynamicResource str_mode_markdown}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="mode-tab" Classes.active="{Binding IsResumeMode}"
+                            Command="{Binding ResumeWorkspaceCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm"
+                                  Data="M 4.5,1.8 H 11.5 V 14.2 H 4.5 Z M 6.8,5 H 9.2 M 6.8,7.6 H 9.2 M 6.8,10.2 H 9.2"/>
+                            <TextBlock Classes="label" Margin="7,0,0,0" VerticalAlignment="Center"
+                                       Text="{DynamicResource str_mode_resume}"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
-            </Button>
+            </Border>
 
-            <Button Classes="export-html-btn" Command="{Binding ConvertToHtmlCommand}" ToolTip.Tip="{DynamicResource str_tip_export_html}">
-                <StackPanel Orientation="Horizontal" Spacing="0">
-                    <Path Classes="toolbar-icon" Data="M 2,1 H 10 L 14,5 V 14 C 14,14.5 13.5,15 13,15 H 2 C 1.5,15 1,14.5 1,14 V 2 C 1,1.5 1.5,1 2,1 Z M 10,1 V 5 H 14 M 5,8 H 11 M 5,11 H 9" />
-                    <TextBlock Classes="export-label" Text="HTML"/>
+            <!-- Contextual actions -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2"
+                        Margin="14,0,10,0" VerticalAlignment="Center">
+
+                <!-- Markdown workspace -->
+                <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center"
+                            IsVisible="{Binding !IsResumeMode}">
+                    <Button Classes="tool-btn" Command="{Binding NewFileCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_new}">
+                        <Path Classes="icon" Data="M 3,1.8 H 9.4 L 13,5.4 V 14.2 H 3 Z M 9.4,1.8 V 5.4 H 13 M 8,7.4 V 12.2 M 5.6,9.8 H 10.4"/>
+                    </Button>
+                    <Button Classes="tool-btn" Command="{Binding OpenFileCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_open}">
+                        <Path Classes="icon" Data="M 1.8,4.2 C 1.8,3.3 2.5,2.6 3.4,2.6 H 6 L 7.8,4.4 H 12.6 C 13.5,4.4 14.2,5.1 14.2,6 V 11.8 C 14.2,12.7 13.5,13.4 12.6,13.4 H 3.4 C 2.5,13.4 1.8,12.7 1.8,11.8 Z"/>
+                    </Button>
+                    <Button Classes="tool-btn" Command="{Binding SaveFileCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_save}">
+                        <Path Classes="icon" Data="M 2.6,2.2 H 11 L 13.8,5 V 13.4 H 2.6 Z M 5,2.2 V 5.6 H 10 V 2.2 M 5,13.4 V 9.2 H 11 V 13.4"/>
+                    </Button>
+                    <Border Classes="toolbar-sep"/>
+                    <Button Classes="tool-btn" Command="{Binding UndoCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_undo}">
+                        <Path Classes="icon" Data="M 6,3.4 L 2.4,7 L 6,10.6 M 2.4,7 H 9.6 C 11.6,7 13.2,8.6 13.2,10.6 V 12.6"/>
+                    </Button>
+                    <Button Classes="tool-btn" Command="{Binding RedoCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_redo}">
+                        <Path Classes="icon" Data="M 10,3.4 L 13.6,7 L 10,10.6 M 13.6,7 H 6.4 C 4.4,7 2.8,8.6 2.8,10.6 V 12.6"/>
+                    </Button>
+                    <Border Classes="toolbar-sep"/>
+                    <Button Classes="tool-btn" Command="{Binding FindCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_find}">
+                        <Path Classes="icon" Data="M 10.2,10.2 L 13.6,13.6 M 6.4,10.6 C 4,10.6 2,8.7 2,6.4 C 2,4.1 4,2.2 6.4,2.2 C 8.8,2.2 10.8,4.1 10.8,6.4 C 10.8,8.7 8.8,10.6 6.4,10.6 Z"/>
+                    </Button>
                 </StackPanel>
-            </Button>
 
-            <Border Width="1" Background="{DynamicResource ThemeBorderBrush}" Margin="6,4" Opacity="0.5"/>
-
-            <Button Classes="preview-btn"
-                    Command="{Binding TogglePreviewCommand}"
-                    ToolTip.Tip="{DynamicResource str_tip_preview}">
-                <Grid Width="16" Height="16">
-                    <Path Data="M 2,2 L 14,2 L 14,14 L 2,14 Z M 5,2 L 5,14 M 11,2 L 11,14 M 2,5 L 14,5 M 2,11 L 14,11"
-                          Stroke="{DynamicResource ThemeSecondaryForeground}"
-                          StrokeThickness="1"
-                          IsVisible="{Binding IsPreviewVisible}" />
-                    <Path Data="M 1,3 H 15 M 1,8 H 15 M 1,13 H 15"
-                          Stroke="{DynamicResource ThemeSecondaryForeground}"
-                          StrokeThickness="1.5"
-                          IsVisible="{Binding !IsPreviewVisible}" />
-                </Grid>
-            </Button>
-
-            <StackPanel Orientation="Horizontal" Spacing="0" VerticalAlignment="Center" Margin="4,0">
-                <Button Classes="zoom-btn" Command="{Binding ZoomOutCommand}" ToolTip.Tip="{DynamicResource str_tip_zoom_out}">
-                    <Grid Width="10" Height="10">
-                        <Path Data="M 1,5 L 9,5"
-                              Stroke="{DynamicResource ThemeSecondaryForeground}"
-                              StrokeThickness="2"/>
-                    </Grid>
-                </Button>
-                <TextBlock Classes="zoom-label" Text="{Binding ZoomLevel, StringFormat='{}{0:0}%'}"/>
-                <Button Classes="zoom-btn" Command="{Binding ZoomInCommand}" ToolTip.Tip="{DynamicResource str_tip_zoom_in}">
-                    <Grid Width="10" Height="10">
-                        <Path Data="M 1,5 L 9,5 M 5,1 L 5,9"
-                              Stroke="{DynamicResource ThemeSecondaryForeground}"
-                              StrokeThickness="2"/>
-                    </Grid>
-                </Button>
+                <!-- Resume workspace -->
+                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+                            IsVisible="{Binding IsResumeMode}">
+                    <Button Classes="primary tool-label-btn" Command="{Binding Resume.NewResumeCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_new}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 8,2.6 V 13.4 M 2.6,8 H 13.4"/>
+                            <TextBlock Classes="label" Text="{DynamicResource str_resume_new}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="ghost tool-label-btn" Command="{Binding Resume.ImportResumeCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_import}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 8,2.4 V 9.8 M 5,7 L 8,10 L 11,7 M 2.6,11.4 V 13.4 H 13.4 V 11.4"/>
+                            <TextBlock Classes="label" Text="{DynamicResource str_resume_import}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="ghost tool-label-btn" Command="{Binding Resume.ShowOptimizeDialogCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_optimize_desc}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm"
+                                  Data="M 2,4.4 H 5.4 M 8.6,4.4 H 14 M 2,8 H 9.8 M 13,8 H 14 M 2,11.6 H 4 M 7.2,11.6 H 14 M 5.4,2.6 V 6.2 M 11.2,6.2 V 9.8 M 5.6,9.8 V 13.4"/>
+                            <TextBlock Classes="label" Text="{DynamicResource str_resume_optimize_button}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tool-btn" Command="{Binding Resume.RefreshCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_refresh}">
+                        <Path Classes="icon" Data="M 12.6,6.4 A 5.2,5.2 0 1 0 13,9.6 M 12.8,2.6 V 6.4 H 9"/>
+                    </Button>
+                </StackPanel>
             </StackPanel>
 
-            <Border Width="1" Background="{DynamicResource ThemeBorderBrush}" Margin="6,4" Opacity="0.5"/>
+            <!-- View / export cluster -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <!-- Markdown view controls -->
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                            IsVisible="{Binding !IsResumeMode}">
+                    <Button Classes="tool-btn" Command="{Binding TogglePreviewCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_preview}">
+                        <Path Classes="icon" Data="M 2.2,2.8 H 13.8 V 13.2 H 2.2 Z M 9.6,2.8 V 13.2"/>
+                    </Button>
+                    <Border Classes="zoom-group">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Button Classes="zoom-btn" Command="{Binding ZoomOutCommand}"
+                                    ToolTip.Tip="{DynamicResource str_tip_zoom_out}">
+                                <Path Classes="icon icon-sm" Data="M 2.6,8 H 13.4"/>
+                            </Button>
+                            <TextBlock Classes="zoom-label" Text="{Binding ZoomLevel, StringFormat='{}{0:0}%'}"/>
+                            <Button Classes="zoom-btn" Command="{Binding ZoomInCommand}"
+                                    ToolTip.Tip="{DynamicResource str_tip_zoom_in}">
+                                <Path Classes="icon icon-sm" Data="M 2.6,8 H 13.4 M 8,2.6 V 13.4"/>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                    <Button Classes="tool-btn" Command="{Binding ToggleSidebarCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_toggle_sidebar}">
+                        <Path Classes="icon" Data="M 2.2,2.8 H 13.8 V 13.2 H 2.2 Z M 5.6,2.8 V 13.2"/>
+                    </Button>
+                    <Border Classes="toolbar-sep"/>
+                    <Button Classes="primary export-btn" Command="{Binding ConvertToPdfCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_export_pdf}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 3,1.8 H 9.4 L 13,5.4 V 14.2 H 3 Z M 9.4,1.8 V 5.4 H 13 M 5.6,8.6 H 10.4 M 5.6,11.2 H 8.8"/>
+                            <TextBlock Classes="label" Text="PDF"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tonal export-btn" Command="{Binding ConvertToHtmlCommand}"
+                            ToolTip.Tip="{DynamicResource str_tip_export_html}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 5.6,4.4 L 2.2,8 L 5.6,11.6 M 10.4,4.4 L 13.8,8 L 10.4,11.6 M 8.9,3.4 L 7.1,12.6"/>
+                            <TextBlock Classes="label" Text="HTML"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
 
-            <Button Classes="sidebar-toggle"
-                    Command="{Binding ToggleSidebarCommand}"
-                    ToolTip.Tip="Toggle Sidebar">
-                <Grid Width="16" Height="16">
-                    <Path Name="SidebarCollapseIcon"
-                          Classes="toggle-icon"
-                          Width="16" Height="16"
-                          Data="M 2,2 H 14 V 14 H 2 Z M 9,5 L 6,8 L 9,11"
-                          IsVisible="{Binding IsSidebarExpanded}" />
-                    <Path Name="SidebarExpandIcon"
-                          Classes="toggle-icon"
-                          Width="16" Height="16"
-                          Data="M 2,2 H 14 V 14 H 2 Z M 6,5 L 9,8 L 6,11"
-                          IsVisible="{Binding !IsSidebarExpanded}" />
-                </Grid>
-            </Button>
-        </StackPanel>
+                <!-- Resume view controls -->
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                            IsVisible="{Binding IsResumeMode}">
+                    <Button Classes="primary export-btn" Command="{Binding Resume.ExportPdfCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_export_pdf}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 3,1.8 H 9.4 L 13,5.4 V 14.2 H 3 Z M 9.4,1.8 V 5.4 H 13 M 5.6,8.6 H 10.4 M 5.6,11.2 H 8.8"/>
+                            <TextBlock Classes="label" Text="PDF"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="tonal export-btn" Command="{Binding Resume.ExportHtmlCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_export_html}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 5.6,4.4 L 2.2,8 L 5.6,11.6 M 10.4,4.4 L 13.8,8 L 10.4,11.6 M 8.9,3.4 L 7.1,12.6"/>
+                            <TextBlock Classes="label" Text="HTML"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Classes="toolbar-sep"/>
+                    <Button Classes="ghost tool-label-btn" Command="{Binding Resume.ShowMcpInfoCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_mcp_button}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm"
+                                  Data="M 2.8,4.2 H 13.2 V 11.4 H 5.2 L 2.8,13.4 V 11.4 Z M 5.4,7.8 H 5.5 M 8,7.8 H 8.1 M 10.6,7.8 H 10.7"/>
+                            <TextBlock Classes="label" Text="{DynamicResource str_resume_mcp_button}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="ghost tool-label-btn" Command="{Binding Resume.OpenInEditorCommand}"
+                            ToolTip.Tip="{DynamicResource str_resume_open_in_editor}">
+                        <StackPanel Orientation="Horizontal" Spacing="0">
+                            <Path Classes="icon icon-sm" Data="M 3,11 L 10.4,3.6 L 12.4,5.6 L 5,13 H 3 Z M 9.2,4.8 L 11.2,6.8"/>
+                            <TextBlock Classes="label" Text="{DynamicResource str_resume_open_in_editor}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Settings -->
+                <Border Classes="toolbar-sep"/>
+                <Button Classes="tool-btn" Command="{Binding ShowSettingsCommand}"
+                        ToolTip.Tip="{DynamicResource str_tip_settings}">
+                    <Path Classes="icon"
+                          Data="M 15.5,12 A 3.5,3.5 0 1 1 8.5,12 A 3.5,3.5 0 1 1 15.5,12 Z M 19.4,15 A 1.65,1.65 0 0 0 19.73,16.82 L 19.79,16.88 A 2,2 0 1 1 16.96,19.71 L 16.9,19.65 A 1.65,1.65 0 0 0 15.08,19.32 A 1.65,1.65 0 0 0 14.08,20.83 V 21 A 2,2 0 1 1 10.08,21 V 20.91 A 1.65,1.65 0 0 0 9,19.4 A 1.65,1.65 0 0 0 7.18,19.73 L 7.12,19.79 A 2,2 0 1 1 4.29,16.96 L 4.35,16.9 A 1.65,1.65 0 0 0 4.68,15.08 A 1.65,1.65 0 0 0 3.17,14.08 H 3 A 2,2 0 1 1 3,10.08 H 3.09 A 1.65,1.65 0 0 0 4.6,9 A 1.65,1.65 0 0 0 4.27,7.18 L 4.21,7.12 A 2,2 0 1 1 7.04,4.29 L 7.1,4.35 A 1.65,1.65 0 0 0 8.92,4.68 H 9 A 1.65,1.65 0 0 0 10,3.17 V 3 A 2,2 0 1 1 14,3 V 3.09 A 1.65,1.65 0 0 0 15.08,4.6 A 1.65,1.65 0 0 0 16.9,4.27 L 16.96,4.21 A 2,2 0 1 1 19.79,7.04 L 19.73,7.1 A 1.65,1.65 0 0 0 19.4,8.92 V 9 A 1.65,1.65 0 0 0 20.91,10 H 21 A 2,2 0 1 1 21,14 H 20.91 A 1.65,1.65 0 0 0 19.4,15 Z"/>
+                </Button>
+            </StackPanel>
+        </Grid>
     </Border>
 </UserControl>

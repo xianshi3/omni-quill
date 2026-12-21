@@ -1,212 +1,288 @@
 <div align="center">
 
-# ✒️ OmniQuill
+<img src="docs/brand/omniquill-appicon.png" width="88" height="88" alt="OmniQuill logo" />
 
-**A sleek, cross-platform Markdown → PDF desktop editor**
+# OmniQuill
 
-Write, preview, and export beautifully typeset PDFs — on Windows, Linux, and macOS.
+**A calm, refined Markdown editor and resume studio — write, polish and export print-ready PDF and HTML.**
 
-English | [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-![](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![](https://img.shields.io/badge/Avalonia-11.2-8B5CF6?style=for-the-badge&logo=avalonia&logoColor=white)
-![](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-4FC08D?style=for-the-badge)
-[![Release](https://img.shields.io/github/v/release/xianshi3/omni-quill?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xianshi3/omni-quill/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/xianshi3/omni-quill/total?style=for-the-badge&label=downloads&logo=github&logoColor=white)](https://github.com/xianshi3/omni-quill/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/xianshi3/omni-quill/ci.yml?branch=master&style=for-the-badge&label=build&logo=githubactions&logoColor=white)](https://github.com/xianshi3/omni-quill/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/xianshi3/omni-quill?style=for-the-badge&label=license&color=EB5424)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/xianshi3/omni-quill?style=flat-square&label=release&color=2563EB)](https://github.com/xianshi3/omni-quill/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/xianshi3/omni-quill/total?style=flat-square&label=downloads&color=0B1220)](https://github.com/xianshi3/omni-quill/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/xianshi3/omni-quill/ci.yml?branch=master&style=flat-square&label=build)](https://github.com/xianshi3/omni-quill/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/xianshi3/omni-quill?style=flat-square&label=license&color=3FB984)](LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square)](https://dotnet.microsoft.com/)
+[![Avalonia](https://img.shields.io/badge/Avalonia-11.2-6366F1?style=flat-square)](https://avaloniaui.net/)
 
-[**⬇️ Download**](#%EF%B8%8F-download) · [**✨ Features**](#-features) · [**🚀 Getting Started**](#-getting-started) · [**🤝 Contributing**](#-contributing)
+<p>
+  <a href="https://github.com/xianshi3/omni-quill/releases/latest">
+    <img src="https://img.shields.io/badge/Download-Latest%20Release-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Download latest release" height="42" />
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-win-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-0B1220?style=flat-square" alt="Download for Windows" /></a>
+  <a href="https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-osx-arm64.zip"><img src="https://img.shields.io/badge/macOS-Apple%20Silicon-0B1220?style=flat-square" alt="Download for macOS Apple Silicon" /></a>
+  <a href="https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-osx-x64.zip"><img src="https://img.shields.io/badge/macOS-Intel-0B1220?style=flat-square" alt="Download for macOS Intel" /></a>
+  <a href="https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-linux-x64.zip"><img src="https://img.shields.io/badge/Linux-x64-0B1220?style=flat-square" alt="Download for Linux" /></a>
+</p>
 
 </div>
 
----
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>🌙 Dark Theme</b></td>
-      <td align="center"><b>☀️ Light Theme</b></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/041a015d-450c-45fc-84be-29069c59c075" width="100%" alt="Dark theme" /></td>
-      <td><img src="https://github.com/user-attachments/assets/7288f666-32d2-4b14-b781-a06e0e5ba20b" width="100%" alt="Light theme" /></td>
-    </tr>
-  </table>
-</div>
+<p align="center">
+  <img src="docs/demo.gif" width="920" alt="OmniQuill demo: Markdown editor, resume studio, appearance settings and dark mode" />
+</p>
 
 ---
 
-## ✨ Features
+## Overview
+
+OmniQuill is a native cross-platform desktop application built with Avalonia UI and .NET 8. It brings two everyday writing workflows into one quiet, focused workspace:
+
+- **Markdown Studio** — a fast editor with live preview, find and replace, formatting shortcuts, drag-and-drop file opening, automatic backups, and print-ready PDF / HTML export.
+- **Resume Studio** — a structured resume editor with nine templates, a true WYSIWYG preview, direct manipulation (edit text inline, drag to reorder, move and resize the photo), one-click optimisation to fit one A4 page, and an MCP server so AI clients can create and refine resumes through natural language.
+
+The interface follows a warm paper-and-ink design language with three display modes (Light, Dark, Graphite), twelve accent palettes and an integrated settings window. Light mode is the default.
+
+## Highlights
+
+| | |
+|---|---|
+| **Markdown editor** | Syntax tools, undo and redo, find and replace, line/word/character counts, zoom from 50% to 200%, drag-and-drop `.md` files and recent-file history. |
+| **Instant preview** | GFM rendering from the Markdig AST: headings, tables, task lists, code blocks, quotes, footnotes and definition lists. |
+| **PDF and HTML export** | Configurable page size, fonts, margins and page padding; direct CJK-aware PDF renderer with embedded photos; standalone print-ready HTML. |
+| **Resume Studio** | Nine templates, structured editing for basic info, skills, experience, projects, education, publications and custom sections. |
+| **Interactive WYSIWYG preview** | Click text to edit inline, drag text or handles to reorder, drag the photo to reposition, drag the corner to resize, zoom and pan, and see a thin page-break line when content crosses an A4 sheet. |
+| **One-click optimisation** | Fit to one page (verified against the actual PDF exporter), refine layout, clean formatting and trim content, with one-step undo. |
+| **Theme and accent palette** | Light, Dark and Graphite modes; twelve accent palettes (Azure, Indigo, Violet, Magenta, Rose, Coral, Amber, Emerald, Teal, Cyan, Terracotta, Champagne) applied across every control. |
+| **Integrated settings** | Language, appearance, editor font and size, export defaults and integrations (resume data folder and MCP access), plus an About panel with author, repository and license. |
+| **MCP integration** | A built-in stdio MCP server (`OmniQuill.Mcp` or `OmniQuill.Desktop --mcp`) with nine tools for reading, writing, rendering and optimising resumes. |
+
+## Screenshots
 
 <table>
   <tr>
-    <td width="33%">🔍 <b>Live Preview</b><br><sub>Real-time rendering powered by Markdig AST — full GFM syntax</sub></td>
-    <td width="33%">🎨 <b>3 Themes</b><br><sub>Dark, Light & Gray with smooth transition animations</sub></td>
-    <td width="33%">🌐 <b>EN / 中文</b><br><sub>Instant language switching across the whole UI</sub></td>
+    <td width="50%"><img src="docs/screenshots/editor-light.png" alt="Markdown editor in light mode" /><br/><sub><b>Markdown editor</b> — focused writing with formatting tools and live statistics.</sub></td>
+    <td width="50%"><img src="docs/screenshots/resume-light.png" alt="Resume Studio in light mode" /><br/><sub><b>Resume Studio</b> — structured editor, live preview and export actions.</sub></td>
   </tr>
   <tr>
-    <td>📄 <b>PDF &amp; HTML Export</b><br><sub>Page size, margins &amp; font — or styled HTML with embedded CSS</sub></td>
-    <td>🔤 <b>CJK Ready</b><br><sub>Bundled SimSun font for flawless Chinese rendering in PDFs</sub></td>
-    <td>📊 <b>Live Statistics</b><br><sub>Line, word &amp; character counts at a glance</sub></td>
-  </tr>
-  <tr>
-    <td>💾 <b>Auto-Save</b><br><sub>Backup every 60 seconds — your work is never lost</sub></td>
-    <td>📁 <b>Recent Files</b><br><sub>Persistent list of your last 10 documents</sub></td>
-    <td>🎯 <b>Find &amp; Replace</b><br><sub>Case-sensitive search with match count &amp; navigation</sub></td>
-  </tr>
-  <tr>
-    <td>🖱️ <b>Drag &amp; Drop</b><br><sub>Drop a <code>.md</code> file anywhere to open it instantly</sub></td>
-    <td>🔎 <b>Zoom 50–200%</b><br><sub>Editor font zoom via toolbar buttons or shortcuts</sub></td>
-    <td>⌨️ <b>Full Shortcuts</b><br><sub>Undo/Redo, formatting &amp; everything you'd expect</sub></td>
+    <td width="50%"><img src="docs/screenshots/settings-appearance.png" alt="Appearance settings with accent palettes" /><br/><sub><b>Appearance</b> — modes, twelve accent palettes and live preview.</sub></td>
+    <td width="50%"><img src="docs/screenshots/resume-dark.png" alt="Resume Studio in dark mode" /><br/><sub><b>Dark mode</b> — the same workspace after switching mode and palette.</sub></td>
   </tr>
 </table>
 
-<details>
-<summary><b>⌨️ Keyboard Shortcuts</b></summary>
+## Download
+
+Prebuilt archives are published on the [Releases](https://github.com/xianshi3/omni-quill/releases/latest) page:
+
+| Platform | Architecture | Package |
+|---|---|---|
+| Windows | x64 | [OmniQuill-win-x64.zip](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-win-x64.zip) |
+| Linux | x64 | [OmniQuill-linux-x64.zip](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-linux-x64.zip) |
+| macOS | Apple Silicon | [OmniQuill-osx-arm64.zip](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-osx-arm64.zip) |
+| macOS | Intel | [OmniQuill-osx-x64.zip](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-osx-x64.zip) |
+
+## Build from source
+
+Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```bash
+git clone https://github.com/xianshi3/omni-quill.git
+cd omni-quill
+dotnet build OmniQuill.sln -c Release
+dotnet run --project OmniQuill.Desktop -c Release
+```
+
+## Markdown Studio
+
+- **Editor** — monospaced writing surface with bold, italic, heading, link, image, inline code, list and quote tools; zoom controls; selection-aware formatting.
+- **Preview** — rendered side by side with the editor and rendered from the same Markdig pipeline used for export.
+- **Search** — find and replace with case sensitivity, match counter and next/previous navigation.
+- **Export** — PDF and HTML use the page size, font and margin chosen in the sidebar or in Settings → Export.
+- **Files** — drag a `.md` file onto the window, open from the recent list, and rely on 60-second automatic backups.
+
+## Resume Studio
+
+- **Nine templates** — `classic`, `modern`, `left-right`, `timeline`, `minimalist`, `elegant`, `creative`, `editorial`, `swiss`. Each template has its own layout in the preview, the HTML export and the direct PDF renderer (sidebar columns, header bands, timeline gutters, accent bars and more).
+- **Style settings** — font family, theme colour, body/section/entry sizes, line height, section and paragraph spacing, page padding, contact icons, subtitle alignment and date format, with one-click reset to template defaults.
+- **Direct manipulation** — click any text in the preview to edit it inline; drag text or the grip handles to reorder sections and entries; drag the photo to move it and drag its corner to resize it.
+- **Page-break indicator** — when the resume grows beyond one A4 sheet, a thin dashed line and a small page label mark every page boundary in the preview.
+- **One-click optimisation** — Fit to One Page, Refine Layout, Clean Formatting and Trim Content. Fit to One Page tightens spacing and font sizes, condenses redundant bullets and verifies the result with the real PDF exporter so the printed document stays on a single sheet.
+- **Exports** — PDF, standalone HTML, Markdown and JSON. Exporting round-trips cleanly with Magic Resume compatible JSON.
+
+### Connect an AI client through MCP
+
+`OmniQuill.Mcp` is a lightweight stdio MCP server that shares the resume library with the desktop app. The desktop executable can also run as the server with `--mcp`. Open **Resume Studio → MCP** or **Settings → Integrations** to copy a ready-made configuration.
+
+OpenCode (`opencode.json`):
+
+```json
+{
+  "mcp": {
+    "omniquill-resume": {
+      "type": "local",
+      "command": [
+        "C:\\path\\to\\OmniQuill.Desktop.exe",
+        "--mcp",
+        "--data-dir",
+        "C:\\Users\\you\\AppData\\Local\\OmniQuill\\resumes"
+      ],
+      "enabled": true
+    }
+  }
+}
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "omniquill-resume": {
+      "command": "C:\\path\\to\\OmniQuill.Desktop.exe",
+      "args": ["--mcp", "--data-dir", "C:\\Users\\you\\AppData\\Local\\OmniQuill\\resumes"]
+    }
+  }
+}
+```
+
+| MCP tool | Purpose |
+|---|---|
+| `get_resume_schema` | Field reference, templates, writing guidance and a complete example — call first |
+| `list_resumes` | List resumes with ids, titles, names, timestamps and section counts |
+| `get_resume` | Read a complete resume by id or exact title |
+| `create_resume` | Create a resume from structured content (arrays become bullet lists) |
+| `update_resume` | Update by id or title; omitted fields are preserved; `newTitle` renames |
+| `delete_resume` | Delete a resume by id or exact title |
+| `render_resume_markdown` | Render a resume as Markdown for review |
+| `render_resume_html` | Render a resume as a standalone template HTML document |
+| `optimize_resume` | Optimise in place: `one_page`, `beautify`, `format` or `condense`; returns PDF page counts before and after |
+
+While the desktop app is open it watches the resume folder and picks up external changes within about two seconds.
+
+## Settings and appearance
+
+Open settings with the gear button in the toolbar, **File → Settings...**, or `Ctrl+,`.
+
+| Section | Contents |
+|---|---|
+| **General** | Interface language (English / Simplified Chinese), applied immediately |
+| **Appearance** | Light, Dark and Graphite modes; twelve accent palettes with live preview |
+| **Editor** | Editor font family and font size |
+| **Export** | Default page size, PDF font and page margin for Markdown export |
+| **Integrations** | Resume data folder with a shortcut to open it; MCP configuration |
+| **About** | Version, author, open-source repository and license |
+
+Preferences are saved to `%LOCALAPPDATA%\OmniQuill\settings.json` and restored on the next launch. The default appearance is the light theme with the Azure accent.
+
+## Keyboard shortcuts
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl+N` | New File |
-| `Ctrl+O` | Open File |
-| `Ctrl+S` | Save File |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
+| `Ctrl+N` | New file |
+| `Ctrl+O` | Open file |
+| `Ctrl+S` | Save file |
+| `Ctrl+Shift+S` | Save as |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
 | `Ctrl+F` | Find |
-| `Ctrl+B` / `Ctrl+I` | Bold / Italic |
-| `Ctrl+P` | Toggle Preview |
-| `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Zoom In / Out / Reset |
+| `Ctrl+H` | Replace |
+| `Ctrl+B` / `Ctrl+I` | Bold / italic |
+| `Ctrl+P` | Toggle preview |
+| `Ctrl+Shift+R` | Switch between Markdown and Resume workspace |
+| `Ctrl+,` | Open Settings |
+| `Ctrl+T` | Cycle theme mode |
+| `Ctrl+L` | Switch language |
+| `Ctrl+Shift++` | Zoom in |
+| `Ctrl+-` | Zoom out |
+| `Ctrl+0` | Reset zoom |
 
-</details>
+## Roadmap
 
----
+Planned and in-progress work. Items are ordered roughly by priority.
 
-## ⬇️ Download
+- [x] Markdown editor with live preview and find/replace
+- [x] Print-ready PDF and HTML export with configurable page setup
+- [x] Resume Studio with nine templates and Magic Resume compatible JSON
+- [x] Interactive WYSIWYG resume preview with inline editing, drag reorder and photo manipulation
+- [x] One-click resume optimisation with PDF-verified one-page fitting and undo
+- [x] Redesigned interface with settings, light/dark/graphite modes and twelve accent palettes
+- [x] MCP server with nine resume tools including `optimize_resume`
+- [ ] DOCX export for resumes and Markdown documents
+- [ ] Custom template import and user-defined resume templates
+- [ ] Resume section presets for common roles (frontend, backend, design, research)
+- [ ] Multi-page PDF preview with explicit page thumbnails
+- [ ] Command palette and customisable keyboard shortcuts
+- [ ] Additional MCP tools for PDF export and template switching
 
-Grab the latest release for your platform — **no .NET runtime required**, everything is bundled:
+Ideas and votes are welcome in [Discussions](https://github.com/xianshi3/omni-quill/discussions) and [Issues](https://github.com/xianshi3/omni-quill/issues).
 
-| Platform | Architecture | Download |
-|---|---|---|
-| 🪟 Windows | x64 | [**OmniQuill-win-x64.zip**](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-win-x64.zip) |
-| 🐧 Linux | x64 | [**OmniQuill-linux-x64.zip**](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-linux-x64.zip) |
-| 🍎 macOS | Apple Silicon | [**OmniQuill-osx-arm64.zip**](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-osx-arm64.zip) |
-| 🍎 macOS | Intel | [**OmniQuill-osx-x64.zip**](https://github.com/xianshi3/omni-quill/releases/latest/download/OmniQuill-osx-x64.zip) |
+## Good first issues
 
-<details>
-<summary><b>Platform notes</b></summary>
+New contributors can start with a small, well-scoped task. Open issues tagged **`good first issue`** are listed [here](https://github.com/xianshi3/omni-quill/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Good candidates include:
 
-- **Windows** — unzip and run `OmniQuill.Desktop.exe`
-- **Linux** — unzip, then run `./OmniQuill.Desktop`
-- **macOS** — the app is unsigned, so on first launch choose **Right-click → Open** (or run `xattr -dr com.apple.quarantine OmniQuill-osx-*`)
+- Add two or three new colour presets to the accent palette collection.
+- Add Simplified Chinese and English localized date examples to the resume style panel.
+- Improve empty-state copy and illustrations in Markdown and Resume workspaces.
+- Add a "Copy Markdown" action to the Markdown workspace.
+- Add more PDF page sizes and a live page-count preview.
+- Write integration tests for the resume JSON import/export round trip.
+- Add UI translations for additional languages.
 
-</details>
+Before opening a pull request, please read [Contributing](#contributing) and keep changes focused.
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
-- An IDE: [Visual Studio 2022](https://visualstudio.microsoft.com/), [JetBrains Rider](https://www.jetbrains.com/rider/), or [VS Code](https://code.visualstudio.com/) with the C# extension
-
-### Build & Run
+## Contributing
 
 ```bash
-# Clone the repository
 git clone https://github.com/xianshi3/omni-quill.git
 cd omni-quill
-
-# Run the application
+dotnet restore
+dotnet build OmniQuill.sln
 dotnet run --project OmniQuill.Desktop
-
-# Publish a self-contained build
-dotnet publish OmniQuill.Desktop -c Release -r win-x64 --self-contained
 ```
 
-> Replace `win-x64` with `linux-x64`, `osx-x64`, or `osx-arm64` for other platforms.
+1. Fork the repository and create a topic branch from `develop` or `master`.
+2. Keep pull requests small and describe the user-facing result.
+3. Include screenshots or a short recording for interface changes.
+4. Run `dotnet build OmniQuill.sln -c Release` before submitting.
 
-### How to Use
+Bug reports and feature requests are welcome through the [issue tracker](https://github.com/xianshi3/omni-quill/issues).
 
-1. **Open** — click the folder icon or drag a `.md` file onto the upload zone
-2. **Edit** — use the formatting toolbar or keyboard shortcuts
-3. **Preview** — switch to the **Preview** tab for real-time rendering
-4. **Export** — click **PDF** or **HTML**, choose your settings, and save
-5. **Customize** — switch themes (Dark/Light/Gray) and language (EN/中文) in the sidebar
+## Project structure
 
----
+```text
+OmniQuill/
+├── OmniQuill/                 # Avalonia desktop UI, themes, services and renderers
+│   ├── Assets/                # App icon and Sigilgen-drawn logo marks
+│   ├── Services/              # Theme, settings, localisation, PDF and optimisation services
+│   ├── ViewModels/            # Main and resume view models
+│   └── Views/                 # Workspaces, dialogs and controls
+├── OmniQuill.Resume/          # Resume models, store, templates, HTML/Markdown/PDF renderers
+├── OmniQuill.Mcp/             # Stdio MCP server
+├── OmniQuill.Desktop/         # Cross-platform desktop entry point
+├── docs/                      # Demo GIF, social preview, brand assets and screenshots
+└── README.md / README.zh-CN.md
+```
 
-## 🛠 Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
-| **UI Framework** | [Avalonia UI](https://www.avaloniaui.net/) 11.2.3 — cross-platform desktop UI |
-| **Architecture** | MVVM with [ReactiveUI](https://www.reactiveui.net/) |
-| **Markdown Parsing** | [Markdig](https://github.com/xoofx/markdig) 0.39.1 |
-| **PDF Generation** | [PdfSharpCore](https://github.com/ststeiger/PdfSharpCore) + [MigraDocCore](https://github.com/ststeiger/MigraDocCore) 1.3.65 |
-| **HTML Parsing** | [HtmlAgilityPack](https://html-agility-pack.net/) 1.12.1 |
-| **Runtime** | .NET 8.0 |
-| **Platforms** | Windows (x64) · Linux (x64) · macOS (Intel & Apple Silicon) |
+| UI framework | Avalonia UI 11.2.3 |
+| Architecture | MVVM with ReactiveUI |
+| Markdown parsing | Markdig 0.39.1 |
+| PDF generation | PdfSharpCore 1.3.67 |
+| HTML parsing | HtmlAgilityPack 1.12.1 |
+| Runtime | .NET 8.0 |
+| Platforms | Windows x64, Linux x64, macOS Intel and Apple Silicon |
 
----
+## About
 
-## 📁 Project Structure
+- **Author:** [xianshi3](https://github.com/xianshi3)
+- **Repository:** [github.com/xianshi3/omni-quill](https://github.com/xianshi3/omni-quill)
+- **License:** [MIT License](LICENSE)
+- **Logo and brand assets:** drawn with Sigilgen; source files live in [`docs/brand`](docs/brand)
+- **Social preview:** [`docs/social-preview.png`](docs/social-preview.png) (1280×640) — upload it under GitHub repository **Settings → Social preview**
+- **Issues:** [github.com/xianshi3/omni-quill/issues](https://github.com/xianshi3/omni-quill/issues)
 
-<details>
-<summary>Expand</summary>
-
-```
-OmniQuill/
-├── OmniQuill/                    # Core class library
-│   ├── App.axaml                 # Application entry (styles, Fluent theme)
-│   ├── Converters/               # Value converters
-│   ├── Models/                   # Data models (PreviewBlock, PreviewBlockType)
-│   ├── Resources/
-│   │   ├── Fonts/                # Bundled fonts (SimSun.ttf)
-│   │   └── Strings/              # Localization JSON (en-US, zh-CN)
-│   ├── Services/                 # Business logic
-│   │   ├── ThemeService.cs       # Theme management (Dark/Light/Gray)
-│   │   ├── LocalizationService.cs# Multi-language support
-│   │   ├── MarkdownPreviewService.cs # Markdig → PreviewBlock parsing
-│   │   └── MarkdownToPdfService.cs   # PDF generation
-│   ├── ViewModels/               # MVVM ViewModels
-│   │   └── MainViewModel.cs      # Central ViewModel
-│   └── Views/                    # Avalonia UI views & components
-│       ├── MainWindow.axaml      # Main window
-│       ├── AboutWindow.axaml     # About dialog
-│       └── Components/           # Editor / ToolBar / Sidebar / MenuBar / …
-├── OmniQuill.Desktop/            # Desktop executable host
-│   └── Program.cs                # Entry point (Avalonia app builder)
-├── .github/workflows/            # CI & Release automation
-├── OmniQuill.sln                 # Solution file
-└── Directory.Build.props         # Shared MSBuild properties
-```
-
-</details>
-
----
-
-## 🤝 Contributing
-
-Contributions are what make the open-source community an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the project
-2. Create your feature branch — `git checkout -b feature/AmazingFeature`
-3. Commit your changes — `git commit -m 'Add some AmazingFeature'`
-4. Push to the branch — `git push origin feature/AmazingFeature`
-5. Open a **Pull Request**
-
-Found a bug or have an idea? Feel free to [open an issue](https://github.com/xianshi3/omni-quill/issues).
-
----
-
-## 📄 License
-
-Distributed under the [MIT License](LICENSE). See [`LICENSE`](LICENSE) for details.
-
----
-
-<div align="center">
-  <br>
-  <p>If OmniQuill helps you, please consider giving it a ⭐ <b>star</b> — it really helps!</p>
-  <p>Made with ❤️ using <a href="https://avaloniaui.net/">Avalonia UI</a> &amp; <a href="https://dotnet.microsoft.com/">.NET</a></p>
-</div>
+<p align="center"><sub>Made with care by xianshi3.</sub></p>

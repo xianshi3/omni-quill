@@ -37,8 +37,14 @@ namespace OmniQuill.Services
         /// </summary>
         public LocalizationService()
         {
-            var culture = CultureInfo.CurrentUICulture.Name;
-            _currentLanguage = culture.StartsWith("zh") ? "zh-CN" : "en-US";
+            var saved = AppSettingsService.Instance.Current.Language;
+            if (!string.IsNullOrWhiteSpace(saved) && (saved.StartsWith("zh") || saved.StartsWith("en")))
+                _currentLanguage = saved.StartsWith("zh") ? "zh-CN" : "en-US";
+            else
+            {
+                var culture = CultureInfo.CurrentUICulture.Name;
+                _currentLanguage = culture.StartsWith("zh") ? "zh-CN" : "en-US";
+            }
             LoadStrings(_currentLanguage);
         }
 
@@ -60,6 +66,8 @@ namespace OmniQuill.Services
                 _currentLanguage = languageCode;
                 LoadStrings(languageCode);
                 ApplyToApplication();
+                AppSettingsService.Instance.Current.Language = languageCode;
+                AppSettingsService.Instance.Save();
                 LanguageChanged?.Invoke();
             }
         }

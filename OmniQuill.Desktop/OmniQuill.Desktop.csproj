@@ -8,6 +8,7 @@
     <BuiltInComInteropSupport Condition="$([MSBuild]::IsOSPlatform('Windows'))">true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>AnyCPU;x64</Platforms>
+    <ApplicationIcon>..\OmniQuill\Assets\omniquill.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OmniQuill\OmniQuill.csproj" />
+    <ProjectReference Include="..\OmniQuill.Mcp\OmniQuill.Mcp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

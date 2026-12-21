@@ -1,40 +1,52 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="clr-namespace:OmniQuill.Views.Components"
         x:Class="OmniQuill.Views.ErrorDialog"
-        Title="Conversion Error"
-        Width="600" Height="400"
+        Icon="/Assets/omniquill.ico"
+        Title="Error"
+        Width="620" Height="446"
+        SystemDecorations="None"
+        CanResize="False"
         WindowStartupLocation="CenterOwner"
-        CanResize="True"
-        Background="{DynamicResource ThemeBackground}">
-  <Window.Styles>
-    <Style Selector="Border.dialog-card">
-      <Setter Property="CornerRadius" Value="0"/>
-      <Setter Property="Padding" Value="16"/>
-    </Style>
-    <Style Selector="TextBlock.dialog-title">
-      <Setter Property="FontSize" Value="16"/>
-      <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-      <Setter Property="Margin" Value="0,0,0,8"/>
-    </Style>
-    <Style Selector="TextBox.error-text">
-      <Setter Property="FontFamily" Value="Consolas"/>
-      <Setter Property="FontSize" Value="12"/>
-      <Setter Property="Background" Value="{DynamicResource ThemeAccentColor}"/>
-      <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-      <Setter Property="IsReadOnly" Value="True"/>
-      <Setter Property="TextWrapping" Value="Wrap"/>
-      <Setter Property="AcceptsReturn" Value="True"/>
-    </Style>
-  </Window.Styles>
+        Background="{DynamicResource ThemeBackground}"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Window.Styles>
+        <Style Selector="Border.dialog-card">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="12,0,12,12"/>
+        </Style>
+        <Style Selector="TextBox.error-text">
+            <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="LineHeight" Value="19"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+        </Style>
+    </Window.Styles>
 
-  <Border Classes="dialog-card">
-    <DockPanel LastChildFill="True">
-      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
-        <Button Content="{DynamicResource str_copy}" Click="OnCopyClick" Padding="16,8"/>
-        <Button Content="{DynamicResource str_close}" Click="OnCloseClick" Padding="16,8"/>
-      </StackPanel>
-      <TextBox Classes="error-text" x:Name="ErrorTextBox" Text="{Binding ErrorMessage, RelativeSource={RelativeSource Self}}"/>
-    </DockPanel>
-  </Border>
+    <Grid RowDefinitions="Auto,*">
+        <components:DialogTitleBar Grid.Row="0" Title="{DynamicResource str_dialog_error_title}"/>
+        <Border Grid.Row="1" Classes="dialog-card">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,14,0,0">
+                    <Button Classes="tonal" Click="OnCopyClick" Content="{DynamicResource str_copy}"
+                            Height="34" MinHeight="34" Padding="18,0"/>
+                    <Button Classes="primary" Click="OnCloseClick" Content="{DynamicResource str_close}"
+                            Height="34" MinHeight="34" Padding="18,0"/>
+                </StackPanel>
+                <TextBox Classes="error-text" x:Name="ErrorTextBox" Text="{Binding ErrorMessage, RelativeSource={RelativeSource Self}}"/>
+            </DockPanel>
+        </Border>
+    </Grid>
 </Window>

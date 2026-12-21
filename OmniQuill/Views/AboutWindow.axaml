@@ -1,58 +1,62 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="OmniQuill.Views.AboutWindow"
+        Icon="/Assets/omniquill.ico"
         Title="About OmniQuill"
-        Width="420" Height="260"
+        Width="420" Height="300"
         WindowStartupLocation="CenterOwner"
         CanResize="False"
-        Background="{DynamicResource ThemeBackground}">
+        Background="{DynamicResource ThemeBackground}"
+        FontFamily="{StaticResource AppFontFamily}">
     <Window.Styles>
         <Style Selector="Border.about-card">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBackground}"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="24"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="28,26"/>
             <Setter Property="Margin" Value="16"/>
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.35"/>
-                </Transitions>
-            </Setter>
+        </Style>
+        <Style Selector="Path.about-mark">
+            <Setter Property="Fill" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Width" Value="26"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
         </Style>
         <Style Selector="TextBlock.app-name">
-            <Setter Property="FontSize" Value="18"/>
-            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}"/>
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="LetterSpacing" Value="0.3"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
         </Style>
         <Style Selector="TextBlock.app-version">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
-            <Setter Property="Margin" Value="0,4,0,0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="LetterSpacing" Value="0.8"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
         </Style>
         <Style Selector="TextBlock.app-desc">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="LineHeight" Value="20"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeSecondaryForeground}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="0,12,0,0"/>
-        </Style>
-        <Style Selector="Button.about-close">
-            <Setter Property="Padding" Value="24,8"/>
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonBackground}"/>
-            <Setter Property="Foreground" Value="{DynamicResource ThemeForeground}"/>
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0,16,0,0"/>
-        </Style>
-        <Style Selector="Button.about-close:pointerover">
-            <Setter Property="Background" Value="{DynamicResource ThemeButtonHoverBackground}"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,14,0,0"/>
         </Style>
     </Window.Styles>
 
     <Border Classes="about-card" VerticalAlignment="Center">
-        <StackPanel Spacing="0" HorizontalAlignment="Center">
-            <TextBlock Classes="app-name" Text="OmniQuill" HorizontalAlignment="Center"/>
+        <StackPanel Spacing="0" HorizontalAlignment="Stretch">
+            <Path Classes="about-mark" Data="M382.82 77.88C382.82 77.88 285.93 73.18 209.58 177.81C150.99 258.09 129.18 331.52 129.18 331.52L153.78 318.83C172.05 287.13 181.56 274.07 199.44 255.42C231.52 264.81 265 263.67 294.05 230.06C268.68 222.96 248.39 224.61 218.46 227.65C252.07 204.7 275.02 199.62 306.73 204.7L319.41 179.33C296.58 175.02 281.36 174.64 258.79 179.84C283.77 162.21 301.15 152.32 332.09 153.97L347.44 129.49C327.65 128.1 315.73 130.25 293.03 135.83C313.45 117.32 332.09 108.95 359.23 107.3C359.23 107.3 372.55 83.33 382.82 77.88Z"/>
+            <TextBlock Classes="app-name" Text="OmniQuill" HorizontalAlignment="Center" Margin="0,12,0,0"/>
             <TextBlock Classes="app-version" Text="{DynamicResource str_about_version}" HorizontalAlignment="Center"/>
             <TextBlock Classes="app-desc" Text="{DynamicResource str_about_desc}" HorizontalAlignment="Center"/>
-            <Button Classes="about-close" Click="OnCloseClick" Content="{DynamicResource str_about_close}"/>
+            <Border Height="1" Background="{DynamicResource ThemeBorderBrush}" Margin="0,18,0,16"/>
+            <Button Classes="tonal" Click="OnCloseClick" Content="{DynamicResource str_about_close}"
+                    HorizontalAlignment="Center" Padding="24,0" Height="34" MinHeight="34"/>
         </StackPanel>
     </Border>
 </Window>
