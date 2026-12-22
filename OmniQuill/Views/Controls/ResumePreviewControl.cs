@@ -237,7 +237,9 @@ public sealed class ResumePreviewControl : Control
         var scale = _scale > 0 && double.IsFinite(_scale) ? _scale : 1;
         if (scale <= 0) scale = 1;
         var offsetX = Math.Max(0, (Bounds.Width - PageWidth * scale) / 2);
-        using (context.PushTransform(Matrix.CreateTranslation(offsetX, 0) * Matrix.CreateScale(scale, scale)))
+        // Avalonia uses row-vector matrices, so scale first and then translate:
+        // the horizontal centering offset is in viewport (DIP) units and must not be scaled.
+        using (context.PushTransform(Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(offsetX, 0)))
         {
             layout.Draw(context);
             DrawPageBreakHints(context, layout, scale);
