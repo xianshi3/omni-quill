@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build (${{ matrix.os }})
+    name: Build & Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -29,3 +29,6 @@ jobs:
 
       - name: Build
         run: dotnet build OmniQuill.sln -c Release
+
+      - name: Test
+        run: dotnet test OmniQuill.Resume.Tests/OmniQuill.Resume.Tests.csproj -c Release --no-build --logger "console;verbosity=normal"
