@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OmniQuill.Resume", "OmniQui
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OmniQuill.Mcp", "OmniQuill.Mcp\OmniQuill.Mcp.csproj", "{CD543043-6898-4A70-8B89-846430E9E6F4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OmniQuill.Resume.Tests", "OmniQuill.Resume.Tests\OmniQuill.Resume.Tests.csproj", "{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{CD543043-6898-4A70-8B89-846430E9E6F4}.Release|x64.Build.0 = Release|Any CPU
 		{CD543043-6898-4A70-8B89-846430E9E6F4}.Release|x86.ActiveCfg = Release|Any CPU
 		{CD543043-6898-4A70-8B89-846430E9E6F4}.Release|x86.Build.0 = Release|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Debug|x64.Build.0 = Debug|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Debug|x86.Build.0 = Debug|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Release|x64.ActiveCfg = Release|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Release|x64.Build.0 = Release|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Release|x86.ActiveCfg = Release|Any CPU
+		{E09C5C22-65FD-40E3-AFC4-F5583CAB2BD6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
