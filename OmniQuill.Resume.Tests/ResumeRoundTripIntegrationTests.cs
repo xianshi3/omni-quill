@@ -367,6 +367,29 @@ public sealed class ResumeRoundTripIntegrationTests : IDisposable
         Assert.Equal(sample.MenuSections.Select(s => s.Id), loaded.MenuSections.Select(s => s.Id));
     }
 
+    private static ResumeDocument BuildOverlongResume()
+    {
+        var doc = BuildFullResume();
+        for (int i = 2; i <= 6; i++)
+        {
+            doc.Experience.Add(new ExperienceItem
+            {
+                Id = $"exp-{i}",
+                Company = $"Example Corp {i}",
+                Position = "Senior Systems Engineer",
+                Date = $"{2022 - i}-01 - {2023 - i}-01",
+                Details =
+                    "<ul>" +
+                    "<li>Architected cross-region distributed storage pipeline with automated failover and strict SLO alerting.</li>" +
+                    "<li>Reduced deployment rollback time by 60% through reproducible container builds and staged canary checks.</li>" +
+                    "<li>Partnered with product and security teams to audit data serialization boundaries and eliminate regressions.</li>" +
+                    "<li>Mentored engineers across backend services while authoring clear runbooks and incident postmortems.</li>" +
+                    "</ul>",
+            });
+        }
+        return doc;
+    }
+
     [Fact]
     public void OptimizationModes_AllProduceValidRoundTrippableJson()
     {
@@ -392,8 +415,12 @@ public sealed class ResumeRoundTripIntegrationTests : IDisposable
         Assert.True(condenseResult.Changed);
         AssertValidRoundTrip(verbose);
 
-        var fitDoc = BuildFullResume();
-        var fitResult = ResumeOptimizationService.FitToOnePage(fitDoc, "en");
+        var fitDoc = BuildOverlongResume();
+        var pdf = new ResumePdfService();
+        Assert.True(pdf.CountPages(fitDoc, "A4", 20, "en") > 1);
+        var fitResult = ResumeOptimizationService.FitToOnePage(fitDoc, "en", "A4", 20);
+        Assert.True(fitResult.Changed);
+        Assert.Equal(1, pdf.CountPages(fitDoc, "A4", 20, "en"));
         Assert.False(string.IsNullOrWhiteSpace(fitResult.Message));
         AssertValidRoundTrip(fitDoc);
     }

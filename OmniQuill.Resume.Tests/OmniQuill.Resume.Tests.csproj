@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <!-- Allow running the net8.0 test assembly on newer runtimes such as .NET 10 in CI. -->
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
@@ -17,5 +18,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OmniQuill.Resume\OmniQuill.Resume.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\OmniQuill\Resources\Fonts\SimSun.ttf"
+             Link="Resources\Fonts\SimSun.ttf"
+             CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
