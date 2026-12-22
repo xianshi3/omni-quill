@@ -31,7 +31,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/demo.gif" width="920" alt="OmniQuill 动态演示：Markdown 编辑器、简历工作台、外观设置与深色模式" />
+  <img src="docs/demo-zh.gif" width="920" alt="OmniQuill 动态演示：Markdown 编辑器、简历工作台、外观设置与深色模式" />
 </p>
 
 ---
@@ -63,12 +63,12 @@ OmniQuill 是一款基于 Avalonia UI 与 .NET 8 构建的原生跨平台桌面�
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/editor-light.png" alt="浅色模式下的 Markdown 编辑器" /><br/><sub><b>Markdown 编辑器</b> — 专注写作，格式工具与实时统计触手可及。</sub></td>
-    <td width="50%"><img src="docs/screenshots/resume-light.png" alt="浅色模式下的简历工作台" /><br/><sub><b>简历工作台</b> — 结构化编辑、实时预览与导出操作。</sub></td>
+    <td width="50%"><img src="docs/screenshots/zh/editor-light.png" alt="浅色模式下的 Markdown 编辑器" /><br/><sub><b>Markdown 编辑器</b> — 专注写作，格式工具与实时统计触手可及。</sub></td>
+    <td width="50%"><img src="docs/screenshots/zh/resume-light.png" alt="浅色模式下的简历工作台" /><br/><sub><b>简历工作台</b> — 结构化编辑、实时预览与导出操作。</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/settings-appearance.png" alt="外观设置与主题配色" /><br/><sub><b>外观设置</b> — 明暗模式、十二套强调色与实时效果预览。</sub></td>
-    <td width="50%"><img src="docs/screenshots/resume-dark.png" alt="深色模式下的简历工作台" /><br/><sub><b>深色模式</b> — 切换模式与配色后的同一工作区。</sub></td>
+    <td width="50%"><img src="docs/screenshots/zh/settings-appearance.png" alt="外观设置与主题配色" /><br/><sub><b>外观设置</b> — 明暗模式、十二套强调色与实时效果预览。</sub></td>
+    <td width="50%"><img src="docs/screenshots/zh/resume-dark.png" alt="深色模式下的简历工作台" /><br/><sub><b>深色模式</b> — 切换模式与配色后的同一工作区。</sub></td>
   </tr>
 </table>
 
@@ -208,12 +208,12 @@ Claude Desktop（`claude_desktop_config.json`）：
 - [x] 以实际 PDF 校验的一页纸优化与一步撤销
 - [x] 全新界面、整合设置、三种明暗模式与十二套强调色
 - [x] 包含 `optimize_resume` 在内的九个 MCP 工具
-- [ ] 简历与 Markdown 文档的 DOCX 导出
-- [ ] 自定义模板导入与用户自建简历模板
-- [ ] 面向常见岗位（前端、后端、设计、科研）的简历模块预设
-- [ ] 多页 PDF 预览与页面缩略图
-- [ ] 命令面板与自定义快捷键
-- [ ] 用于 PDF 导出与切换模板的更多 MCP 工具
+- [ ] 简历与 Markdown 文档的 DOCX 导出（[#17](https://github.com/xianshi3/omni-quill/issues/17)）
+- [ ] 自定义模板导入与用户自建简历模板（[#18](https://github.com/xianshi3/omni-quill/issues/18)）
+- [ ] 面向常见岗位的简历模块预设（[#22](https://github.com/xianshi3/omni-quill/issues/22)）
+- [ ] 多页 PDF 预览与页面缩略图（[#20](https://github.com/xianshi3/omni-quill/issues/20)）
+- [ ] 命令面板与自定义快捷键（[#19](https://github.com/xianshi3/omni-quill/issues/19)）
+- [ ] 用于 PDF 导出与切换模板的更多 MCP 工具（[#21](https://github.com/xianshi3/omni-quill/issues/21)）
 
 欢迎在 [Discussions](https://github.com/xianshi3/omni-quill/discussions) 或 [Issues](https://github.com/xianshi3/omni-quill/issues) 中提出想法与投票。
 
@@ -221,13 +221,13 @@ Claude Desktop（`claude_desktop_config.json`）：
 
 欢迎新贡献者从范围清晰的小任务开始。带有 **`good first issue`** 标签的开放 issue 可在[这里查看](https://github.com/xianshi3/omni-quill/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)。适合入门的任务包括：
 
-- 为主题配色新增两到三套预设色板。
+- 为主题配色新增更多预设色板（[#13](https://github.com/xianshi3/omni-quill/issues/13)）。
 - 为简历样式面板补充中英文日期示例。
 - 优化 Markdown 与简历工作区的空状态文案与插图。
-- 为 Markdown 工作区增加「复制 Markdown」操作。
-- 支持更多 PDF 纸张尺寸，并在导出前实时显示页数。
-- 为简历 JSON 导入/导出往返补充集成测试。
-- 增加更多界面语言翻译。
+- 为 Markdown 工作区增加「复制 Markdown」操作（[#12](https://github.com/xianshi3/omni-quill/issues/12)）。
+- 支持更多 PDF 纸张尺寸并实时显示页数（[#14](https://github.com/xianshi3/omni-quill/issues/14)）。
+- 为简历 JSON 导入/导出往返补充集成测试（[#15](https://github.com/xianshi3/omni-quill/issues/15)）。
+- 增加更多界面语言翻译（[#16](https://github.com/xianshi3/omni-quill/issues/16)）。
 
 提交 Pull Request 前请阅读[参与贡献](#参与贡献)，并尽量保持改动聚焦。
 
@@ -278,11 +278,20 @@ OmniQuill/
 
 ## 关于
 
-- **作者：** [xianshi3](https://github.com/xianshi3)
-- **开源地址：** [github.com/xianshi3/omni-quill](https://github.com/xianshi3/omni-quill)
-- **开源协议：** [MIT License](LICENSE)
-- **Logo 与品牌资源：** 使用 Sigilgen 绘制，源文件位于 [`docs/brand`](docs/brand)
-- **社交预览图：** [`docs/social-preview.png`](docs/social-preview.png)（1280×640），可在 GitHub 仓库 **Settings → Social preview** 中上传
-- **问题反馈：** [github.com/xianshi3/omni-quill/issues](https://github.com/xianshi3/omni-quill/issues)
+**OmniQuill** 由 **[xianshi3](https://github.com/xianshi3)** 设计与维护，是一款基于 Avalonia UI 与 .NET 8 构建的写作与简历工作台，以 MIT License 开源。
+
+| | |
+|---|---|
+| 作者 | [xianshi3](https://github.com/xianshi3) |
+| 开源地址 | [github.com/xianshi3/omni-quill](https://github.com/xianshi3/omni-quill) |
+| 问题反馈 | [github.com/xianshi3/omni-quill/issues](https://github.com/xianshi3/omni-quill/issues) |
+| 开源协议 | [MIT License](LICENSE) |
+| Logo 与品牌资源 | 使用 Sigilgen 绘制，SVG 与 PNG 源文件位于 [`docs/brand`](docs/brand) |
+| 社交预览图 | [`docs/social-preview.png`](docs/social-preview.png)（1280×640），可在 GitHub 仓库 **Settings → Social preview** 中上传 |
+| 致谢 | Avalonia UI · Markdig · PdfSharpCore · HtmlAgilityPack · Sigilgen |
+
+<p align="center">
+  <img src="docs/social-preview.png" width="720" alt="OmniQuill 社交预览图" />
+</p>
 
 <p align="center"><sub>由 xianshi3 用心制作。</sub></p>

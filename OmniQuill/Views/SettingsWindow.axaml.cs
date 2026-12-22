@@ -2,6 +2,8 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reactive.Linq;
+using System.Runtime.InteropServices;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -59,6 +61,7 @@ namespace OmniQuill.Views
 
         private const string RepositoryUrl = "https://github.com/xianshi3/omni-quill";
         private const string AuthorUrl = "https://github.com/xianshi3";
+        private const string IssuesUrl = "https://github.com/xianshi3/omni-quill/issues";
 
         private static void OpenUrl(string url)
         {
@@ -69,6 +72,24 @@ namespace OmniQuill.Views
         private void OnOpenRepositoryClick(object? sender, RoutedEventArgs e) => OpenUrl(RepositoryUrl);
 
         private void OnOpenAuthorClick(object? sender, RoutedEventArgs e) => OpenUrl(AuthorUrl);
+
+        private void OnOpenIssuesClick(object? sender, RoutedEventArgs e) => OpenUrl(IssuesUrl);
+
+        private async void OnCopyVersionClick(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var version = LocalizationService.Instance.GetString("about_version");
+                var text = $"OmniQuill {version} · {RuntimeInformation.OSDescription} ({RuntimeInformation.ProcessArchitecture}) · .NET {Environment.Version}";
+                var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+                if (clipboard != null) await clipboard.SetTextAsync(text);
+                if (AboutCopyStatus != null) AboutCopyStatus.IsVisible = true;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Copy version info failed: {ex.Message}");
+            }
+        }
 
         private static void SetActive(Button button, bool active)
         {
