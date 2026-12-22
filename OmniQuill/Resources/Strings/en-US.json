@@ -323,6 +323,13 @@
   "settings_about_license_value": "MIT License",
   "settings_about_open_repo": "Open GitHub repository",
   "settings_about_open_author": "Author profile",
+  "settings_about_tagline": "A calm, refined writing and resume studio",
+  "settings_about_issues": "Issues",
+  "settings_about_open_issues": "Open an issue",
+  "settings_about_copy": "Copy version info",
+  "settings_about_copied": "Version info copied",
+  "settings_about_thanks_title": "Acknowledgements",
+  "settings_about_thanks": "Avalonia UI · Markdig · PdfSharpCore · HtmlAgilityPack · Sigilgen",
   "dialog_confirm_title": "Confirm",
   "dialog_error_title": "Error"
 }

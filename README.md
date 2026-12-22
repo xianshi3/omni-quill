@@ -31,7 +31,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/demo.gif" width="920" alt="OmniQuill demo: Markdown editor, resume studio, appearance settings and dark mode" />
+  <img src="docs/demo-en.gif" width="920" alt="OmniQuill demo: Markdown editor, resume studio, appearance settings and dark mode" />
 </p>
 
 ---
@@ -63,12 +63,12 @@ The interface follows a warm paper-and-ink design language with three display mo
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/editor-light.png" alt="Markdown editor in light mode" /><br/><sub><b>Markdown editor</b> — focused writing with formatting tools and live statistics.</sub></td>
-    <td width="50%"><img src="docs/screenshots/resume-light.png" alt="Resume Studio in light mode" /><br/><sub><b>Resume Studio</b> — structured editor, live preview and export actions.</sub></td>
+    <td width="50%"><img src="docs/screenshots/en/editor-light.png" alt="Markdown editor in light mode" /><br/><sub><b>Markdown editor</b> — focused writing with formatting tools and live statistics.</sub></td>
+    <td width="50%"><img src="docs/screenshots/en/resume-light.png" alt="Resume Studio in light mode" /><br/><sub><b>Resume Studio</b> — structured editor, live preview and export actions.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/settings-appearance.png" alt="Appearance settings with accent palettes" /><br/><sub><b>Appearance</b> — modes, twelve accent palettes and live preview.</sub></td>
-    <td width="50%"><img src="docs/screenshots/resume-dark.png" alt="Resume Studio in dark mode" /><br/><sub><b>Dark mode</b> — the same workspace after switching mode and palette.</sub></td>
+    <td width="50%"><img src="docs/screenshots/en/settings-appearance.png" alt="Appearance settings with accent palettes" /><br/><sub><b>Appearance</b> — modes, twelve accent palettes and live preview.</sub></td>
+    <td width="50%"><img src="docs/screenshots/en/resume-dark.png" alt="Resume Studio in dark mode" /><br/><sub><b>Dark mode</b> — the same workspace after switching mode and palette.</sub></td>
   </tr>
 </table>
 
@@ -208,12 +208,12 @@ Planned and in-progress work. Items are ordered roughly by priority.
 - [x] One-click resume optimisation with PDF-verified one-page fitting and undo
 - [x] Redesigned interface with settings, light/dark/graphite modes and twelve accent palettes
 - [x] MCP server with nine resume tools including `optimize_resume`
-- [ ] DOCX export for resumes and Markdown documents
-- [ ] Custom template import and user-defined resume templates
-- [ ] Resume section presets for common roles (frontend, backend, design, research)
-- [ ] Multi-page PDF preview with explicit page thumbnails
-- [ ] Command palette and customisable keyboard shortcuts
-- [ ] Additional MCP tools for PDF export and template switching
+- [ ] DOCX export for resumes and Markdown documents ([#17](https://github.com/xianshi3/omni-quill/issues/17))
+- [ ] Custom template import and user-defined resume templates ([#18](https://github.com/xianshi3/omni-quill/issues/18))
+- [ ] Resume section presets for common roles ([#22](https://github.com/xianshi3/omni-quill/issues/22))
+- [ ] Multi-page PDF preview with page thumbnails ([#20](https://github.com/xianshi3/omni-quill/issues/20))
+- [ ] Command palette and customisable keyboard shortcuts ([#19](https://github.com/xianshi3/omni-quill/issues/19))
+- [ ] Additional MCP tools for PDF export and template switching ([#21](https://github.com/xianshi3/omni-quill/issues/21))
 
 Ideas and votes are welcome in [Discussions](https://github.com/xianshi3/omni-quill/discussions) and [Issues](https://github.com/xianshi3/omni-quill/issues).
 
@@ -221,13 +221,13 @@ Ideas and votes are welcome in [Discussions](https://github.com/xianshi3/omni-qu
 
 New contributors can start with a small, well-scoped task. Open issues tagged **`good first issue`** are listed [here](https://github.com/xianshi3/omni-quill/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Good candidates include:
 
-- Add two or three new colour presets to the accent palette collection.
+- Add more accent colour presets to Appearance settings ([#13](https://github.com/xianshi3/omni-quill/issues/13)).
 - Add Simplified Chinese and English localized date examples to the resume style panel.
-- Improve empty-state copy and illustrations in Markdown and Resume workspaces.
-- Add a "Copy Markdown" action to the Markdown workspace.
+- Show a live PDF page count and add more paper sizes ([#14](https://github.com/xianshi3/omni-quill/issues/14)).
+- Add a "Copy Markdown" action to the Markdown workspace ([#12](https://github.com/xianshi3/omni-quill/issues/12)).
 - Add more PDF page sizes and a live page-count preview.
-- Write integration tests for the resume JSON import/export round trip.
-- Add UI translations for additional languages.
+- Add integration tests for resume JSON import/export round trip ([#15](https://github.com/xianshi3/omni-quill/issues/15)).
+- Add more interface language translations ([#16](https://github.com/xianshi3/omni-quill/issues/16)).
 
 Before opening a pull request, please read [Contributing](#contributing) and keep changes focused.
 
@@ -278,11 +278,20 @@ OmniQuill/
 
 ## About
 
-- **Author:** [xianshi3](https://github.com/xianshi3)
-- **Repository:** [github.com/xianshi3/omni-quill](https://github.com/xianshi3/omni-quill)
-- **License:** [MIT License](LICENSE)
-- **Logo and brand assets:** drawn with Sigilgen; source files live in [`docs/brand`](docs/brand)
-- **Social preview:** [`docs/social-preview.png`](docs/social-preview.png) (1280×640) — upload it under GitHub repository **Settings → Social preview**
-- **Issues:** [github.com/xianshi3/omni-quill/issues](https://github.com/xianshi3/omni-quill/issues)
+**OmniQuill** is designed and maintained by **[xianshi3](https://github.com/xianshi3)** — a calm, refined writing and resume studio built with Avalonia UI and .NET 8, released under the MIT License.
+
+| | |
+|---|---|
+| Author | [xianshi3](https://github.com/xianshi3) |
+| Repository | [github.com/xianshi3/omni-quill](https://github.com/xianshi3/omni-quill) |
+| Issues | [github.com/xianshi3/omni-quill/issues](https://github.com/xianshi3/omni-quill/issues) |
+| License | [MIT License](LICENSE) |
+| Logo and brand assets | Drawn with Sigilgen; SVG and PNG files live in [`docs/brand`](docs/brand) |
+| Social preview | [`docs/social-preview.png`](docs/social-preview.png) (1280×640) — upload it under GitHub repository **Settings → Social preview** |
+| Acknowledgements | Avalonia UI · Markdig · PdfSharpCore · HtmlAgilityPack · Sigilgen |
+
+<p align="center">
+  <img src="docs/social-preview.png" width="720" alt="OmniQuill social preview" />
+</p>
 
 <p align="center"><sub>Made with care by xianshi3.</sub></p>

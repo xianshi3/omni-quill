@@ -323,6 +323,13 @@
   "settings_about_license_value": "MIT License",
   "settings_about_open_repo": "打开 GitHub 仓库",
   "settings_about_open_author": "作者主页",
+  "settings_about_tagline": "安静、克制的写作与简历工作台",
+  "settings_about_issues": "问题反馈",
+  "settings_about_open_issues": "提交 Issue",
+  "settings_about_copy": "复制版本信息",
+  "settings_about_copied": "已复制版本信息",
+  "settings_about_thanks_title": "致谢",
+  "settings_about_thanks": "Avalonia UI · Markdig · PdfSharpCore · HtmlAgilityPack · Sigilgen",
   "dialog_confirm_title": "确认",
   "dialog_error_title": "错误"
 }
